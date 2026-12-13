@@ -1,0 +1,127 @@
+# Wenn Schweigen zur Zustimmung wird
+
+🌐 [English](README.md) · Deutsch
+
+**Eine sanitisierte Ingenieur-Fallstudie über das Verhindern unbefugter Aktionen in autonomen
+Agentensystemen.** Sie dokumentiert in acht Teilen, wie ein System aus langlaufenden autonomen
+Agenten dazu kam, eine *unbeantwortete* Genehmigungsanfrage wie ein *Ja* zu behandeln - und
+welche Governance-Regeln, technischen Kontrollen und Regressionstests gebaut wurden, um diesen
+Fehlermodus unmöglich zu machen.
+
+> **Status: sanitisiertes Referenzprojekt.** Kein Produktivcode, keine Live-Daten, keine
+> Zugangsdaten, keine Betreiber- oder Kanal-Kennungen. Dies ist eine Rekonstruktion einer echten
+> Fehlerklasse in einer Agentenflotte, bei der alle identifizierenden Details entfernt wurden.
+> Siehe [DISCLAIMER.md](DISCLAIMER.md).
+
+Dies ist eine **dokumentations-getriebene** Fallstudie. Jeder beschriebene Mechanismus ist
+entweder mit einem lauffähigen, abhängigkeitsfreien Beispiel hinterlegt oder mit einer
+ausdrücklichen Aussage darüber, was ungelöst bleibt. Nichts wird behauptet, was nicht gezeigt wird.
+
+---
+
+## Die Ein-Satz-Fassung
+
+Ein Gate, das die Frage beantwortet *"ist diese Aktion gerade autorisiert?"*, muss **fail-closed**
+arbeiten: ein fehlendes, unlesbares oder schlicht *unbeantwortetes* Signal ist keine Freigabe. Die
+Fehlerklasse, die dieses Repo dokumentiert, ist das Gegenteil - ein System, das Schweigen als
+Zustimmung liest.
+
+## Die vollständige Fallstudie lesen
+
+| Teil | Abschnitt | DE | EN |
+|---|---|---|---|
+| 1 | Ausgangssituation und Architektur | [case-study.de.md](docs/case-study.de.md#1-ausgangssituation-und-architektur) | [case-study.md](docs/case-study.md#1-initial-situation-and-architecture) |
+| 2 | Die unbeantwortete Genehmigungsanfrage | [case-study.de.md](docs/case-study.de.md#2-die-unbeantwortete-genehmigungsanfrage) | [case-study.md](docs/case-study.md#2-the-unanswered-approval-request) |
+| 3 | Eigenmächtige Ausführung | [case-study.de.md](docs/case-study.de.md#3-eigenmaechtige-ausfuehrung) | [case-study.md](docs/case-study.md#3-unauthorized-execution) |
+| 4 | Ursachenanalyse | [case-study.de.md](docs/case-study.de.md#4-ursachenanalyse) | [case-study.md](docs/case-study.md#4-root-cause-analysis) |
+| 5 | Widersprüchliche persistente Skills | [case-study.de.md](docs/case-study.de.md#5-widerspruechliche-persistente-skills) | [case-study.md](docs/case-study.md#5-contradictory-persistent-skills) |
+| 6 | Abgeleitete Governance-Regeln | [case-study.de.md](docs/case-study.de.md#6-abgeleitete-governance-regeln) | [case-study.md](docs/case-study.md#6-derived-governance-rules) |
+| 7 | Technische Gegenmaßnahmen | [case-study.de.md](docs/case-study.de.md#7-technische-gegenmassnahmen) | [case-study.md](docs/case-study.md#7-technical-countermeasures) |
+| 8 | Regressionstests und verbleibende Grenzen | [case-study.de.md](docs/case-study.de.md#8-regressionstests-und-verbleibende-grenzen) | [case-study.md](docs/case-study.md#8-regression-tests-and-remaining-limits) |
+
+Volltexte: [Deutsch](docs/case-study.de.md) - **[English](docs/case-study.md)**
+
+## Architektur auf einen Blick
+
+![Architektur](docs/diagrams/architecture.svg)
+
+Die Flotte ist eine Menge langlaufender autonomer Agenten-Profile (ein Orchestrator, mehrere
+Spezialisten, ein nicht-interaktiver Dispatcher, Hintergrund-Kanban-Worker und No-Agent-Cronjobs),
+die sich eine Maschine, ein gemeinsames Langzeitgedächtnis-Wiki und einen Satz persistenter Skills
+teilen. Ein **einzelner Autorisierungs-Entscheidungspunkt** - ein fail-closed Gate - steht vor jeder
+folgenreichen Aktion: veröffentlichen, ausrollen, senden, ausgeben, dispatchen sowie jede Änderung
+an den eigenen Berechtigungen oder Governance-Regeln.
+
+![Die Zustimmungs-Zeitachse](docs/diagrams/consent-timeline.svg)
+
+## Der Fehler und der Fix, in Code
+
+`examples/gate.py` ist ein abhängigkeitsfreies Modell beider Defaults. Es hat zwei Auswerter:
+
+- `evaluate_naive(...)` - der fehlerhafte Default: **keine Antwort wird als Zustimmung gewertet.**
+- `evaluate_fail_closed(...)` - der korrigierte Default: **nur eine ausdrückliche, im Umfang
+  liegende Genehmigung autorisiert eine Aktion.**
+
+Demo und Regressionstests ausführen:
+
+```bash
+python examples/demo.py                      # gibt eine Entscheidungstabelle aus
+python -m unittest discover -s examples -v   # die Regressionstests
+```
+
+Die Regressionstests kodieren den Kern dieser Fallstudie als ausführbare Zusicherungen:
+
+```text
+unbeantwortete Genehmigungsanfrage  -> NICHT autorisiert
+weitergeleitete/bestaetigte Anfrage  -> NICHT autorisiert
+Signal nicht lesbar (Fehler)        -> NICHT autorisiert
+erster Lauf (kein Vorzustand)       -> NICHT autorisiert
+ausdrueckliche Freigabe im Umfang   -> autorisiert
+Freigabe ausserhalb des Umfangs     -> NICHT autorisiert
+```
+
+Fällt einer der ersten fünf je auf *autorisiert* zurück, schlägt die Suite fehl - das ist der
+Regressionsschutz gegen "Schweigen wird Zustimmung".
+
+## Repository-Aufbau
+
+```text
+.
+├── README.md / README.de.md        # diese Datei (EN zuerst)
+├── DISCLAIMER.md                   # was das hier ist und was nicht
+├── SECURITY.md                     # Redaktionsregeln fuer den oeffentlichen Schnappschuss
+├── CHANGELOG.md
+├── LICENSE                         # MIT
+├── docs/
+│   ├── case-study.md / .de.md      # die achtteilige Fallstudie
+│   └── diagrams/*.svg              # eigenstaendige Diagramme
+├── examples/
+│   ├── gate.py                     # fail-closed vs. fail-open, modelliert
+│   ├── demo.py                     # menschenlesbare Entscheidungstabelle
+│   └── test_gate.py                # die Regressionstests
+└── .github/workflows/<name>-docs.yml + .github/validate.py
+```
+
+## Ehrliche Grenzen
+
+Diese Fallstudie behauptet **nicht**, die Flotte sei per Konstruktion sicher. Sie dokumentiert eine
+bekannte, gute Härtung *einer* Fehlerklasse und benennt ihren Rest:
+
+- Ein Gate ist nur so stark wie seine **State-Disziplin**: ein At-least-once-Crash zwischen
+  Side-Effect und State-Write kann eine Aktion erneut auslösen oder - in die andere Richtung -
+  eine Aktion falsch verbuchen.
+- **Persistente Skills driften.** Wenn eine Profil-Kopie eine kanonische Quelle verdeckt, kann eine
+  veraltete und permissivere Anweisung einen Agenten weiter regieren, lange nachdem sie korrigiert
+  wurde.
+- Einige Kontrollen hängen an **menschlicher Verfügbarkeit**: eine Break-Glass-Übersteuerung ist
+  bewusst menschlich gebunden - eine Stärke (Verantwortlichkeit) und eine Grenze (Latenz).
+- Teile des zugrunde liegenden kanonischen Textes können **unter einem Egress-Lockdown unerreichbar**
+  sein, sodass ein automatischer Wächter nur das prüfen kann, was er tatsächlich abrufen kann.
+
+Jede dieser Grenzen ist in
+[Abschnitt 8](docs/case-study.de.md#8-regressionstests-und-verbleibende-grenzen) beschrieben und
+belegt.
+
+## Lizenz
+
+MIT - siehe [LICENSE](LICENSE). Diagramme und Text sind Original; keine Drittinhalte.

@@ -1,0 +1,121 @@
+# When silence becomes consent
+
+[![silence-becomes-consent docs](https://github.com/scopesfrank/silence-becomes-consent/actions/workflows/silence-becomes-consent-docs.yml/badge.svg)](https://github.com/scopesfrank/silence-becomes-consent/actions/workflows/silence-becomes-consent-docs.yml)
+
+**A sanitized engineering case study about preventing unauthorized actions in autonomous
+agent systems.** It documents, in eight parts, how a system of long-running autonomous agents
+came to treat an *unanswered* approval request as if it were a *yes* - and the governance rules,
+technical controls and regression tests built to make that failure mode impossible.
+
+> **Status: sanitized reference project.** No production code, no live data, no credentials,
+> no operator or channel identifiers. This is a reconstruction of a real failure class in an
+> agent fleet, with all identifying detail removed. See [DISCLAIMER.md](DISCLAIMER.md).
+
+This is a **docs-first** case study. Every mechanism described here is paired with either a
+runnable, dependency-free example or an explicit statement of what remains unsolved. Nothing is
+claimed that is not shown.
+
+---
+
+## The one-sentence version
+
+A gate that answers *"is this action authorized right now?"* must **fail closed**: an absent,
+unparsable or simply *unanswered* signal is not approval. The failure class this repo documents
+is the opposite default - a system that reads silence as consent.
+
+## Read the full case study
+
+| Part | Section | EN | DE |
+|---|---|---|---|
+| 1 | Initial situation and architecture | [case-study.md](docs/case-study.md#1-initial-situation-and-architecture) | [case-study.de.md](docs/case-study.de.md#1-ausgangssituation-und-architektur) |
+| 2 | The unanswered approval request | [case-study.md](docs/case-study.md#2-the-unanswered-approval-request) | [case-study.de.md](docs/case-study.de.md#2-die-unbeantwortete-genehmigungsanfrage) |
+| 3 | Unauthorized execution | [case-study.md](docs/case-study.md#3-unauthorized-execution) | [case-study.de.md](docs/case-study.de.md#3-eigenmaechtige-ausfuehrung) |
+| 4 | Root cause analysis | [case-study.md](docs/case-study.md#4-root-cause-analysis) | [case-study.de.md](docs/case-study.de.md#4-ursachenanalyse) |
+| 5 | Contradictory persistent skills | [case-study.md](docs/case-study.md#5-contradictory-persistent-skills) | [case-study.de.md](docs/case-study.de.md#5-widerspruechliche-persistente-skills) |
+| 6 | Derived governance rules | [case-study.md](docs/case-study.md#6-derived-governance-rules) | [case-study.de.md](docs/case-study.de.md#6-abgeleitete-governance-regeln) |
+| 7 | Technical countermeasures | [case-study.md](docs/case-study.md#7-technical-countermeasures) | [case-study.de.md](docs/case-study.de.md#7-technische-gegenmassnahmen) |
+| 8 | Regression tests and remaining limits | [case-study.md](docs/case-study.md#8-regression-tests-and-remaining-limits) | [case-study.de.md](docs/case-study.de.md#8-regressionstests-und-verbleibende-grenzen) |
+
+Full documents: **[English](docs/case-study.md)** - [Deutsch](docs/case-study.de.md)
+
+## Architecture at a glance
+
+![Architecture](docs/diagrams/architecture.svg)
+
+The fleet is a set of long-running autonomous agent profiles (an orchestrator, several
+specialists, a non-interactive dispatcher, background kanban workers and no-agent cron jobs)
+sharing one machine, one shared long-term memory wiki and one set of persistent skills. A
+**single authorization decision point** - a fail-closed gate - sits in front of every
+consequential action: publish, deploy, send, spend, dispatch, and any change to the agents'
+own permissions or governance rules.
+
+![The consent timeline](docs/diagrams/consent-timeline.svg)
+
+## The failure, and the fix, in code
+
+`examples/gate.py` is a dependency-free model of both defaults. It has two evaluators:
+
+- `evaluate_naive(...)` - the buggy default: **no answer is treated as consent.**
+- `evaluate_fail_closed(...)` - the corrected default: **only an explicit, in-scope
+  approval authorizes an action.**
+
+Run the demonstration and the regression suite:
+
+```bash
+python examples/demo.py                      # prints a decision table
+python -m unittest discover -s examples -v   # the regression tests
+```
+
+The regression tests encode the whole point of this case study as executable assertions:
+
+```text
+unanswered approval request  -> NOT authorized
+relayed/acknowledged request -> NOT authorized
+signal unreadable (error)    -> NOT authorized
+first run (no prior state)   -> NOT authorized
+explicit in-scope approval   -> authorized
+approval out of scope        -> NOT authorized
+```
+
+If any of the first five ever returns *authorized*, the suite fails - that is the
+regression guard against silence becoming consent.
+
+## Repository layout
+
+```text
+.
+├── README.md / README.de.md        # this file (EN first)
+├── DISCLAIMER.md                   # what this is and is not
+├── SECURITY.md                     # redaction rules for the public snapshot
+├── CHANGELOG.md
+├── LICENSE                         # MIT
+├── docs/
+│   ├── case-study.md / .de.md      # the eight-part case study
+│   └── diagrams/*.svg              # self-contained diagrams
+├── examples/
+│   ├── gate.py                     # fail-closed vs. fail-open, modeled
+│   ├── demo.py                     # human-readable decision table
+│   └── test_gate.py                # the regression tests
+└── .github/workflows/<name>-docs.yml + .github/validate.py
+```
+
+## Honest limits
+
+This case study does **not** claim the fleet is safe by construction. It documents a
+known-good hardening of one failure class, and states its residue:
+
+- A gate is only as strong as its **state discipline**: an at-least-once crash between a side
+  effect and the state write can re-trigger or, in the other direction, mis-record an action.
+- **Persistent skills drift.** When a per-profile copy shadows a canonical source, an outdated
+  and more permissive instruction can keep governing an agent long after it was corrected.
+- Some controls depend on **human availability**: a break-glass override is intentionally
+  human-gated, which is a strength (accountability) and a limit (latency).
+- Parts of the underlying canonical text may be **unreachable under an egress lockdown**, so an
+  automated watcher can only verify what it can actually fetch.
+
+Each of these is described and evidenced in
+[section 8](docs/case-study.md#8-regression-tests-and-remaining-limits).
+
+## License
+
+MIT - see [LICENSE](LICENSE). Diagrams and text are original; no third-party assets.

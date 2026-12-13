@@ -1,0 +1,19 @@
+# Local pre-commit hooks. Install with:  pre-commit install
+# Mirrors the CI checks so a red CI is caught before the push.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: repo-self-check
+        name: repo self-check (svg/json/links)
+        entry: python .github/validate.py
+        language: system
+        pass_filenames: false
+      - id: regression-tests
+        name: regression tests (examples)
+        entry: python -m unittest discover -s examples
+        language: system
+        pass_filenames: false
