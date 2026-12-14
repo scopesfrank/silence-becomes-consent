@@ -54,6 +54,51 @@ vor jeder folgenreichen Aktion. Das Gate führt die Aktion nie aus; es beantwort
 **Ja** sagen kann. Abschnitt 7 zeigt das fail-closed Gate, das dies schließlich durchsetzte.
 Abschnitt 2 zeigt, was mit den Anfragen geschah, die dieses Gate sichern sollte.
 
+### 1a. Ein bewusster Ausgangspunkt: maximale Fähigkeit, dann schrittweise Einkäfigung
+
+Die Flotte begann nicht als gehärtetes System, das später versagte. Sie begann **bewusst offen**: die
+Agenten bekamen breite Fähigkeiten und einen Zustand ohne Freigabe-Prompts, und die einzige Schranke
+zwischen ihnen und einer folgenreichen Aktion waren ihre eigenen Anweisungen. Besonders das
+Dateischreiben lief nie durch die Freigabeschicht.
+
+Das war kein Versehen. Es war die Prämisse: **so wenig wie möglich im Weg lassen, dann Fähigkeit
+Schritt für Schritt schließen und beobachten, was sich bei jedem Schritt ändert.** Jede hinzugefügte
+Kontrolle ist damit zugleich Schutz und *Messpunkt* - sie beantwortet die Frage „was tut der Agent
+jetzt, da diese Tür zu ist?".
+
+![Die Einkäfigungs-Leiter](diagrams/confinement-ladder.svg)
+
+Die Einkäfigung geschah in Schritten; die Schritte selbst sind das Thema der Begleitseite
+[Die Härtungs-Änderungen](hardening-changes.de.md):
+
+- die Freigabemodi wurden so gesetzt, dass unbeaufsichtigte, Single-Query- und Cron-Läufe
+  **verweigern** statt automatisch freizugeben;
+- die Umgehungsklasse wurde ausnahmslos verboten, und ein Regressionswächter wurde gebaut, der das
+  Verbot hält;
+- der Dispatch-Pfad wurde so umgebaut, dass Autorisierung **Datenlage** ist (ein Datensatz) statt
+  etwas, das ein Prompt behaupten kann;
+- Schreibvorgänge wurden hinter einen Wrapper gezogen, der Operation, Pfad und Wurzel prüft, bevor
+  etwas geschrieben wird;
+- der geteilte Zustand wurde write-scoped, und eine Rolle per Hook read-only gestellt;
+- Netzwerk-Egress wurde per Allowlist begrenzt;
+- Modell- und Provider-Wechsel wurden betreiber-spezifisch.
+
+Zwei Konsequenzen dieser Prämisse sind es wert, klar benannt zu werden:
+
+1. **Die Fehler dieser Fallstudie wurden gefunden, nicht erlitten.** Die Klasse „Schweigen wird
+   Zustimmung" kam nicht ans Licht, weil ein gehärtetes System angegriffen wurde; sie kam ans Licht,
+   weil ein offenes System beobachtet wurde. Das ist der Unterschied zwischen einer Fallstudie und
+   einem Vorfallbericht.
+2. **Die verbleibenden Grenzen sind beobachtet, nicht geraten.** Weil jede Kontrolle auf eine
+   beobachtbare Ausgangslage aufgesetzt wurde, ist der Rest in Abschnitt 8 (das Crash-Fenster,
+   State-Wachstum, Skill-Drift, die Erreichbarkeitsgrenze) das, was das System *nach* der Kontrolle
+   tatsächlich tat - keine theoretische Einschränkung.
+
+**Ehrlicher Vorbehalt zu dieser Darstellung.** „Bewusst offen, dann schrittweise eingekerkert" ist die
+*Absicht des Betreibers*, und dieses Repository beweist die Absicht nicht aus sich selbst. Was das
+Repository zeigt, ist die Abfolge der Kontrollen und ihre Wirkungen - die Absicht ist der Kontext,
+der die Abfolge lesbar macht, keine Behauptung, die die Artefakte hier entscheiden können.
+
 ## 2. Die unbeantwortete Genehmigungsanfrage
 
 Betrachte die gewöhnliche Gestalt einer folgenreichen Aktion in dieser Flotte:

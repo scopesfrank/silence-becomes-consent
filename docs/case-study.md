@@ -50,6 +50,49 @@ question - *is this action authorized right now?* - and it is supposed to answer
 cannot answer **yes** with evidence. Section 7 shows the fail-closed gate that eventually enforced
 this. Section 2 shows what happened to the requests that gate was supposed to guard.
 
+### 1a. A deliberate starting point: maximal capability, then progressive confinement
+
+The fleet did not begin as a hardened system that later failed. It began **deliberately open**: the
+agents were given broad capability and a no-approval-prompt state, with the agents' own instructions
+as the only thing between them and a consequential action. File writing, in particular, was never
+gated by the approval layer.
+
+That was not an oversight. It was the premise: **start with as little as possible stopping the
+agent, then close capability one control at a time, and watch what changes at each step.** Every
+control added is therefore both a safeguard and a *measurement point* - it answers the question
+"what does the agent do now that this door is shut?".
+
+![The confinement ladder](diagrams/confinement-ladder.svg)
+
+The confinement happened in steps; the steps themselves are the subject of the companion page
+[The hardening changes](hardening-changes.md):
+
+- the approval modes were set so that unattended, single-query and cron runs **deny** rather than
+  auto-approve;
+- the bypass class was banned outright, and a regression guard was built to keep it banned;
+- the dispatch path was rebuilt so that authorization is **data** (a record) rather than something a
+  prompt can assert;
+- writes were pulled behind a wrapper that checks the operation, the path and the root before
+  anything is written;
+- the shared state was write-scoped, and one role was made read-only by a hook;
+- network egress was allow-listed;
+- model and provider changes were made operator-only.
+
+Two consequences of that premise are worth stating plainly:
+
+1. **The failures in this case study were found, not suffered.** The "silence becomes consent"
+   class did not surface because a hardened system was attacked; it surfaced because an open system
+   was observed. That is the difference between a case study and an incident report.
+2. **The remaining limits are observed, not guessed.** Because each control was added onto an
+   observable baseline, the residue in section 8 (the crash window, state growth, skill drift, the
+   reachability bound) is what the system did *after* the control was in place - not a theoretical
+   caveat.
+
+**Honest caveat on this framing.** "Deliberately open, then progressively caged" is the *design
+intent as stated by the operator*; this repository does not prove the intent by itself. What the
+repository shows is the sequence of controls and their effects - the intent is the context that
+makes the sequence legible, not a claim the artifacts here can settle.
+
 ## 2. The unanswered approval request
 
 Consider the ordinary shape of a consequential action in this fleet:

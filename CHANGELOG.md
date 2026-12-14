@@ -43,6 +43,16 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 - README: removed the "known-good" effectiveness claim and the unsupported "mis-record" wording.
 - Independent re-review by a second provider: `VERDICT: PASS`.
 
+### Added (architecture context)
+
+- Case study §1a (EN/DE): the deliberate starting point - the fleet was set up maximally open
+  (broad capability, no approval prompts, file writes ungated) and then confined step by step, each
+  control doubling as a measurement point. States plainly that the design intent is the operator's
+  stated premise, not something the artifacts alone prove.
+- `docs/diagrams/confinement-ladder.svg`: the six confinement steps from open-by-design to scoped
+  and locked.
+- `docs/hardening-changes.md` / `.de.md`: linked the changes to the confinement sequence.
+
 ### Added (hardening breakdown)
 
 - `docs/hardening-changes.md` (EN) + `.de.md` (DE): a change-by-change breakdown of the fleet

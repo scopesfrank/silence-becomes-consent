@@ -55,6 +55,10 @@ design places a **single authorization decision point** - a fail-closed gate - i
 consequential action: publish, deploy, send, spend, dispatch, and any change to the agents' own
 permissions or governance rules. Section 3 shows the path where it was not yet in front of one.
 
+The fleet was deliberately started **maximally open** and then confined step by step - the
+confinement itself was the experiment. See
+[section 1a](docs/case-study.md#1a-a-deliberate-starting-point-maximal-capability-then-progressive-confinement).
+
 ![The consent timeline](docs/diagrams/consent-timeline.svg)
 
 ## The failure, and the fix, in code

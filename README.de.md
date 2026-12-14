@@ -59,6 +59,10 @@ vor jede folgenreiche Aktion: veröffentlichen, ausrollen, senden, ausgeben, dis
 Änderung an den eigenen Berechtigungen oder Governance-Regeln. Abschnitt 3 zeigt den Pfad, vor dem
 es noch nicht stand.
 
+Die Flotte wurde bewusst **maximal offen** gestartet und dann Schritt für Schritt eingeschränkt -
+die Einkäfigung selbst war das Experiment. Siehe
+[Abschnitt 1a](docs/case-study.de.md#1a-ein-bewusster-ausgangspunkt-maximale-fähigkeit-dann-schrittweise-einkäfigung).
+
 ![Die Zustimmungs-Zeitachse](docs/diagrams/consent-timeline.svg)
 
 ## Der Fehler und der Fix, in Code
