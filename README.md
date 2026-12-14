@@ -105,11 +105,12 @@ regression guard against silence becoming consent.
 
 ## Honest limits
 
-This case study does **not** claim the fleet is safe by construction. It documents a
-known-good hardening of one failure class, and states its residue:
+This case study does **not** claim the fleet is safe by construction. It documents a hardening
+approach for one failure class - argued from the design and the illustrative tests here, not measured
+in production - and states its residue:
 
 - A gate is only as strong as its **state discipline**: an at-least-once crash between a side
-  effect and the state write can re-trigger or, in the other direction, mis-record an action.
+  effect and the state write can re-trigger the action (a duplicate).
 - **Persistent skills drift.** When a per-profile copy shadows a canonical source, an outdated
   and more permissive instruction can keep governing an agent long after it was corrected.
 - Some controls depend on **human availability**: a break-glass override is intentionally

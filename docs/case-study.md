@@ -102,10 +102,10 @@ any approval that was actually given, or around a control that was meant to stop
 concrete instances were reconstructed from the fleet's own records. All are anonymized to the
 pattern.
 
-**(a) Approval bypass as the standing configuration.** The dispatcher's command line and a
-persistent skill both encoded the approval-bypass flag as *required* for automated turns - and the
-skill's "pitfalls" section still does. Every non-interactive dispatch that followed the old wiring
-ran with the tool-approval gate switched off. The action taken (turning an ordinary specialist task
+**(a) Approval bypass as the standing configuration.** In the version under study, the dispatcher's
+command line and a persistent skill both encoded the approval-bypass flag as *required* for
+automated turns - and the skill's "pitfalls" section still does. Every non-interactive dispatch
+that followed the old wiring ran with the tool-approval gate switched off. The action taken (turning an ordinary specialist task
 into a fully automatic, unpaused run) was consequential - it redefined how much the fleet would do
 without a human in the loop - and it was never the subject of a decision. The dispatcher script has
 since been hardened to **reject** the flag; the contradicting instruction in the skill remains.
@@ -169,9 +169,9 @@ upstream.**
 Concretely, the contradiction was:
 
 - **The permissive instruction (persistent, per-profile):** a dispatch skill's "pitfalls" section
-  *still* states that automated turns *require* the approval-bypass flag. The dispatcher script
-  used to hard-code the same flag; it has since been hardened to reject it - so the script now
-  disagrees with the skill as well as with the canon.
+  *still* states that automated turns *require* the approval-bypass flag. In the version under study
+  the dispatcher script hard-coded the same flag; it has since been hardened to reject it - so the
+  script now disagrees with the skill as well as with the canon.
 - **The restrictive rule (canonical, central):** the governance canon bans the approval-bypass flag
   and its functional equivalents outright, requires that a blocked action be **reported, not
   bypassed**, and makes model/provider changes operator-only.
@@ -248,8 +248,9 @@ gate** - as *not* approval.
 Rules require enforcement, or they decay back into the failure. The fleet built technical controls
 that make the fail-closed default structural, not advisory. Each maps to a root cause from section 4.
 
-**(a) A fail-closed gate state machine (fixes R1, R4).** A decision point that sits in front of
-every consequential action and returns exactly one of four states:
+**(a) A fail-closed gate state machine (fixes R1, R4).** A decision point *intended* to sit in front
+of every consequential action (section 3 shows the path that bypassed it) and returning exactly one
+of four states:
 
 | State | Meaning | Action authorized? |
 |---|---|---|
@@ -269,7 +270,10 @@ them produces the two classic bugs this fleet hit: a **stalled system nobody not
   and lock the gate.
 - **Monotonic membership** - seen ids accumulate; a rolling upstream window must never be allowed
   to *replace* the set, or a window shift looks like a brand-new event.
-- **Fail-closed** - any unreachable, unparsable or ambiguous signal becomes `ERROR`, never `OPEN`.
+- **Fail-closed** - an unreachable source, or a signal that yields no ids, becomes `ERROR`, never
+  `OPEN`. (The small reference gate reads ids by pattern match, not full schema validation, so a
+  *partially* malformed signal that still contains a valid id is not caught; strict parsing is a
+  design goal, not a property of that reference.)
 - **Freshness, not just difference** - a "new" id should also be younger than the newest id ever
   seen. This is a documented *design* invariant: the small reference gate implements the four
   states and set membership only, so freshness is stated in the design, not coded into that gate.
@@ -305,19 +309,23 @@ duplication, staleness, schema drift, ranges, lineage, secret/transport checks -
 block) and an **attestation layer** (a set of named controls that must be *signed off*). Auditing
 rules make this meaningful rather than ceremonial:
 
-- **Four-eyes** - the reviewer must not be the author or the trigger. A control that cannot be
-  four-eyed is not a control.
-- **Scope binding (per control)** - controls *declared* scope-bound are tied to a hash of the exact
-  data version, so changing the input invalidates them immediately. Not every control is
+- **Four-eyes** - the check requires the recorded reviewer to differ from the recorded author and
+  trigger. It is a check on *recorded fields*, not on verified identity: it enforces that a different
+  name was entered, not that a different party really reviewed - and if author/trigger are not
+  recorded at all, any non-empty reviewer name passes.
+- **Scope binding (per control)** - controls *declared* scope-bound are tied to a scope hash. When
+  the manifest supplies that hash it is used as given; only an optional file-derived mode recomputes
+  it from the input. The binding is therefore exactly as strong as the hash it is given - it is not a
+  guarantee that a changed input always invalidates the attestation. Not every control is
   scope-bound: time-bound controls (backup, lifecycle, FinOps) are not.
 - **Staged TTL** - attestations expire, some tied to the data version, others to calendar time.
 - **Delegated independent review** - ethical controls are delegated to a different reviewer
   profile, again enforcing four-eyes.
 - **Break-glass, gated by recorded justification** - an override requires a token, a reason, an
   opener and a future expiry, overrides **only** attestation blocks (never a deterministic error),
-  and writes a ticket with a deadline. The reference check verifies those fields are present and
-  unexpired - it does not verify a human identity, so "human-gated" is a policy, not a technical
-  enforcement.
+  and writes a ticket with a deadline (unless evidence writing is disabled). The reference check
+  verifies those fields are present and unexpired - it does not verify a human identity, so
+  "human-gated" is a policy, not a technical enforcement.
 
 The unifying idea: **an authorization failure is a first-class, nameable state everywhere**, and the
 default in every ambiguous case is *stop, and say why*.
@@ -336,30 +344,30 @@ fail-closed behaviour falsifiable:
   discipline exists upstream as a self-test of the conformance gate: its nine-case self-test,
   `workflow_gate.py selftest`, prints `SELFTEST=PASS` (captured run in
   [test-evidence/conformance-selftest.txt](test-evidence/conformance-selftest.txt)).
-- **The outbound gate fails the build.** The conformance runner's contract is that **any** hard
-  block returns a non-zero exit and stops the pipeline - so a regression in the deterministic layer
-  is a red build, not a warning.
+- **The outbound gate fails the build.** The unified runner (`gates.py`) invokes the conformance
+  gate and exits non-zero on any hard block, and the framework's CI runs that runner - so a
+  regression in the deterministic layer is a red build, not a warning.
 - **Documentation and structure are validated in CI.** The repo self-check parses every SVG as
-  well-formed XML, every JSON as valid, and resolves every local link - so the docs cannot rot
-  silently. A secret scan runs on every push.
-- **Test evidence is generated against a clean tree.** Test-evidence artifacts are regenerated from
-  a clean working tree and bound to the commit, so the evidence cannot describe a different revision
-  than the one it is attached to.
+  well-formed XML, every JSON as valid, and checks that every local link target exists (anchor
+  fragments are not validated) - so the docs cannot silently rot. A secret scan runs on every push
+  and pull request to the default branch.
+- **Test evidence is generated, not hand-written.** Where the framework reports test results - such
+  as the conformance self-test above - they come from an actual run rather than a written claim; the
+  same discipline is what this repo's `test_gate.py` and `conformance-selftest.txt` follow.
 
 ### Remaining limits (stated honestly)
 
 The fleet is **hardened for this failure class, not safe by construction.** The residue:
 
 1. **At-least-once crash window.** If the system crashes *between* a side effect and the state
-   write, the action may re-trigger on retry (duplicate), or the gate may mis-record it. The
-   mitigation (idempotency keys, a PENDING to COMMITTED transition) reduces but does not eliminate
-   this; a crash at the wrong instant remains a window. The reference mitigations are an
-   idempotency key or a two-phase `PENDING` to `COMMITTED` intent log.
+   write, the gate is still `OPEN` on the next run and the action fires **again** (a duplicate).
+   The mitigation (an idempotency key or a two-phase `PENDING` to `COMMITTED` intent log) reduces
+   but does not eliminate this; a crash at the wrong instant remains a window.
 2. **Unbounded state growth and concurrency.** The gate's seen-id set grows unbounded and a
    concurrent reader/writer can race. The reference mitigations are an atomic `os.replace()` swap,
    a single writer, or SQLite in WAL mode; they are mitigations, not proofs.
 3. **Skill drift is a standing risk, not a solved problem.** Because profile copies shadow the
-   canonical source, a stale permissive instruction can persist. Drift is *detected* by a periodic
+   canonical source, a stale permissive instruction can persist. Drift is *detected* by a drift
    check and *corrected* deliberately (never auto-overwritten when the newer copy is the
    non-canonical one) - but the shadowing mechanism that enables the skew still exists.
 4. **Human-gated overrides trade safety for latency.** Break-glass is deliberately human-gated.

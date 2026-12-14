@@ -28,6 +28,21 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
   - §7(d)/§8: added the blocklist-bypass residue as an explicit limit (a block is only as strong as
     its coverage).
 
+### Changed (fact-check rounds 3-6, precision)
+
+- §7(a): the fail-closed claim now states what the reference gate actually detects (unreachable
+  source or no ids), noting that a partially malformed signal with a valid id is not caught; the
+  gate's universality is marked as design intent, and the diagram carries the same caveat.
+- §7(f): four-eyes and scope-binding stated at their true strength (recorded-field checks; binding
+  only as strong as the supplied hash); break-glass ticket qualified (skipped with `--no-evidence`).
+- §8: "red build" claim now names the runner chain (`gates.py` invokes the conformance gate; CI runs
+  the runner); CI claims scoped to the default branch; link checking scoped to targets (anchors not
+  validated); test-evidence claim reworded to "generated, not hand-written".
+- SECURITY.md: clarified that the redaction rule covers the system under study, not the repo's own
+  public authorship.
+- README: removed the "known-good" effectiveness claim and the unsupported "mis-record" wording.
+- Independent re-review by a second provider: `VERDICT: PASS`.
+
 ### Changed
 
 - README (EN/DE): removed the overclaim that the controls make the failure mode "impossible".

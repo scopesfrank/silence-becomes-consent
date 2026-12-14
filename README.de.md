@@ -108,12 +108,12 @@ ist der Regressionsschutz gegen "Schweigen wird Zustimmung".
 
 ## Ehrliche Grenzen
 
-Diese Fallstudie behauptet **nicht**, die Flotte sei per Konstruktion sicher. Sie dokumentiert eine
-bekannte, gute Härtung *einer* Fehlerklasse und benennt ihren Rest:
+Diese Fallstudie behauptet **nicht**, die Flotte sei per Konstruktion sicher. Sie dokumentiert einen
+Härtungsansatz für *eine* Fehlerklasse - begründet aus dem Design und den illustrativen Tests hier,
+nicht in Produktion gemessen - und benennt ihren Rest:
 
 - Ein Gate ist nur so stark wie seine **State-Disziplin**: ein At-least-once-Crash zwischen
-  Side-Effect und State-Write kann eine Aktion erneut auslösen oder - in die andere Richtung -
-  eine Aktion falsch verbuchen.
+  Side-Effect und State-Write kann eine Aktion erneut auslösen (ein Duplikat).
 - **Persistente Skills driften.** Wenn eine Profil-Kopie eine kanonische Quelle verdeckt, kann eine
   veraltete und permissivere Anweisung einen Agenten weiter regieren, lange nachdem sie korrigiert
   wurde.

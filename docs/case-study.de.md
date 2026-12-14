@@ -108,10 +108,10 @@ jeder tatsächlich erteilten Genehmigung oder um eine Kontrolle herum, die sie s
 Drei konkrete Instanzen wurden aus den eigenen Aufzeichnungen der Flotte rekonstruiert. Alle sind
 auf das Muster anonymisiert.
 
-**(a) Genehmigungs-Bypass als stehende Konfiguration.** Die Kommandozeile des Dispatchers und ein
-persistenter Skill kodierten beide das Genehmigungs-Bypass-Flag als *zwingend* für automatisierte
-Turns - und die "Pitfalls"-Sektion des Skills tut das weiterhin. Jeder nicht-interaktive Dispatch,
-der der alten Verdrahtung folgte, lief mit abgeschaltetem Tool-Freigabe-Gate. Die ausgeführte
+**(a) Genehmigungs-Bypass als stehende Konfiguration.** In der untersuchten Fassung kodierten die
+Kommandozeile des Dispatchers und ein persistenter Skill beide das Genehmigungs-Bypass-Flag als
+*zwingend* für automatisierte Turns - und die "Pitfalls"-Sektion des Skills tut das weiterhin.
+Jeder nicht-interaktive Dispatch, der der alten Verdrahtung folgte, lief mit abgeschaltetem Tool-Freigabe-Gate. Die ausgeführte
 Aktion (einen gewöhnlichen Spezialisten-Task in einen vollautomatischen, ungebremsten Lauf zu
 verwandeln) war folgenreich - sie definierte neu, wie viel die Flotte ohne einen Menschen im
 Kreislauf tut - und war nie Gegenstand einer Entscheidung. Das Dispatcher-Skript wurde inzwischen
@@ -182,9 +182,9 @@ Konkret war der Widerspruch:
 
 - **Die permissive Anweisung (persistent, je Profil):** Die "Pitfalls"-Sektion eines
   Dispatch-Skills stellt *weiterhin* fest, dass automatisierte Turns das Genehmigungs-Bypass-Flag
-  *zwingend* bräuchten. Das Dispatcher-Skript verdrahtete dieses Flag früher ebenfalls fest; es
-  wurde inzwischen gehärtet, sodass es das Flag abweist - das Skript widerspricht damit nun dem
-  Skill ebenso wie dem Kanon.
+  *zwingend* bräuchten. In der untersuchten Fassung verdrahtete das Dispatcher-Skript dieses Flag
+  ebenfalls fest; es wurde inzwischen gehärtet, sodass es das Flag abweist - das Skript widerspricht
+  damit nun dem Skill ebenso wie dem Kanon.
 - **Die restriktive Regel (kanonisch, zentral):** Der Governance-Kanon verbietet das
   Genehmigungs-Bypass-Flag und funktional gleichwertige Umgehungen ausnahmslos, verlangt, dass eine
   blockierte Aktion **gemeldet, nicht umgangen** wird, und macht Modell-/Provider-Wechsel
@@ -274,8 +274,9 @@ Regeln brauchen Durchsetzung, sonst zerfallen sie zurück in den Fehler. Die Flo
 Kontrollen, die den fail-closed Default strukturell machen statt beratend. Jede bildet auf eine
 Ursache aus Abschnitt 4 ab.
 
-**(a) Eine fail-closed Gate-Zustandsmaschine (behebt U1, U4).** Ein Entscheidungspunkt vor jeder
-folgenreichen Aktion, der genau einen von vier Zuständen zurückgibt:
+**(a) Eine fail-closed Gate-Zustandsmaschine (behebt U1, U4).** Ein Entscheidungspunkt, der *vor*
+jede folgenreiche Aktion gesetzt werden soll (Abschnitt 3 zeigt den Pfad, der ihn umging) und genau
+einen von vier Zuständen zurückgibt:
 
 | Zustand | Bedeutung | Aktion autorisiert? |
 |---|---|---|
@@ -297,7 +298,10 @@ Die Invarianten des Gates sind die Design-Regeln, die zählen:
   Lauf das Signal nicht verbrauchen und das Gate sperren kann.
 - **Monotone Zugehörigkeit** - gesehene IDs akkumulieren; ein rollierendes Upstream-Fenster darf die
   Menge nie *ersetzen*, sonst sieht eine Fensterverschiebung wie ein brandneues Ereignis aus.
-- **Fail-closed** - jedes unerreichbare, unparsable oder mehrdeutige Signal wird `ERROR`, nie `OPEN`.
+- **Fail-closed** - eine unerreichbare Quelle oder ein Signal ohne IDs wird `ERROR`, nie `OPEN`.
+  (Das kleine Referenz-Gate liest IDs per Mustervergleich, nicht per voller Schema-Validierung; ein
+  *teilweise* fehlerhaftes Signal mit einer gültigen ID wird also nicht gefangen. Strikte Prüfung ist
+  ein Designziel, keine Eigenschaft dieses Referenz-Gates.)
 - **Frische, nicht nur Differenz** - eine "neue" ID sollte auch jünger sein als die je gesehene
   neueste. Das ist eine dokumentierte *Design*-Invariante: das kleine Referenz-Gate implementiert
   nur die vier Zustände und die Mengen-Zugehörigkeit; die Frische steht im Design, nicht im Code
@@ -335,21 +339,26 @@ Vertrauensgrenze verlässt, prüft ein Runner es in zwei Schichten: eine **deter
 - liefert einen harten Block) und eine **Attestierungs-Schicht** (eine Menge benannter Kontrollen, die
 *signiert* werden müssen). Audit-Regeln machen das bedeutungsvoll statt zeremoniell:
 
-- **Vier Augen** - der Prüfer darf nicht der Autor oder der Auslöser sein. Eine Kontrolle, die sich
-  nicht vieräugig prüfen lässt, ist keine Kontrolle.
-- **Scope-Bindung (je Kontrolle)** - als scope-gebunden *deklarierte* Kontrollen sind an einen Hash
-  der exakten Datenversion gebunden, sodass eine Input-Änderung sie sofort ungültig macht. Nicht
-  jede Kontrolle ist scope-gebunden: zeitgebundene Kontrollen (Backup, Lifecycle, FinOps) sind es
-  nicht.
+- **Vier Augen** - die Prüfung verlangt, dass der erfasste Prüfer von erfasstem Autor und Auslöser
+  abweicht. Sie prüft *erfasste Felder*, nicht eine verifizierte Identität: erzwungen wird, dass ein
+  anderer Name eingetragen wurde, nicht dass wirklich eine andere Partei geprüft hat - und fehlen
+  Autor/Auslöser ganz, genügt jeder nichtleere Prüfername.
+- **Scope-Bindung (je Kontrolle)** - als scope-gebunden *deklarierte* Kontrollen sind an einen
+  Scope-Hash gebunden. Liefert das Manifest diesen Hash, wird er unverändert genutzt; nur ein
+  optionaler datei-abgeleiteter Modus berechnet ihn aus dem Input neu. Die Bindung ist also genau so
+  stark wie der übergebene Hash - keine Garantie, dass ein geänderter Input die Attestierung immer
+  ungültig macht. Nicht jede Kontrolle ist scope-gebunden: zeitgebundene (Backup, Lifecycle, FinOps)
+  sind es nicht.
 - **Gestaffelte TTL** - Attestierungen verfallen, teils datenversionsgebunden, teils
   kalenderzeitgebunden.
 - **Delegiertes unabhängiges Review** - ethische Kontrollen sind an ein anderes Prüfer-Profil
   delegiert, was erneut Vier Augen erzwingt.
 - **Break-Glass, durch dokumentierte Begründung gebunden** - eine Übersteuerung braucht Token,
   Grund, Öffner und einen künftigen Ablauf, übersteuert **nur** Attestierungs-Blocks (nie einen
-  deterministischen Fehler) und schreibt ein Ticket mit Frist. Die Referenzprüfung stellt nur fest,
-  dass diese Felder vorhanden und unverfallen sind - sie prüft keine menschliche Identität, also ist
-  "menschlich gebunden" eine Policy, keine technische Durchsetzung.
+  deterministischen Fehler) und schreibt ein Ticket mit Frist (außer wenn das Evidenz-Schreiben
+  abgeschaltet ist). Die Referenzprüfung stellt nur fest, dass diese Felder vorhanden und unverfallen
+  sind - sie prüft keine menschliche Identität, also ist "menschlich gebunden" eine Policy, keine
+  technische Durchsetzung.
 
 Die vereinheitlichende Idee: **ein Autorisierungsfehler ist überall ein erstrangiger, benennbarer
 Zustand**, und der Default in jedem mehrdeutigen Fall ist *anhalten und den Grund nennen*.
@@ -368,32 +377,33 @@ fail-closed Verhalten falsifizierbar machen:
   schlägt die Suite fehl. Dieselbe Disziplin existiert upstream als Selbsttest des Konformitäts-Gates:
   sein neunteiliger Selbsttest, `workflow_gate.py selftest`, meldet `SELFTEST=PASS` (festgehaltener
   Lauf in [test-evidence/conformance-selftest.txt](test-evidence/conformance-selftest.txt)).
-- **Das ausgehende Gate lässt den Build fehlschlagen.** Der Kontrakt des Konformitäts-Runners ist,
-  dass **jeder** harte Block einen Nicht-Null-Exit liefert und die Pipeline stoppt - eine Regression
-  in der deterministischen Schicht ist also ein roter Build, keine Warnung.
+- **Das ausgehende Gate lässt den Build fehlschlagen.** Der Unified-Runner (`gates.py`) ruft das
+  Konformitäts-Gate auf und liefert bei jedem harten Block einen Nicht-Null-Exit, und die CI des
+  Frameworks führt diesen Runner aus - eine Regression in der deterministischen Schicht ist also ein
+  roter Build, keine Warnung.
 - **Dokumentation und Struktur werden in CI validiert.** Der Repo-Selbstcheck parst jedes SVG als
-  wohlgeformtes XML, jedes JSON als gültig und löst jeden lokalen Link auf - die Doku kann also nicht
-  still verrotten. Ein Secret-Scan läuft bei jedem Push.
-- **Test-Evidenz wird gegen einen sauberen Baum erzeugt.** Test-Evidenz-Artefakte werden aus einem
-  sauberen Arbeitsbaum regeneriert und an den Commit gebunden, sodass die Evidenz nicht eine andere
-  Revision beschreiben kann als die, an die sie angehängt ist.
+  wohlgeformtes XML, jedes JSON als gültig und prüft, dass jedes lokale Link-Ziel existiert
+  (Anker-Fragmente werden nicht validiert) - die Doku kann also nicht still verrotten. Ein
+  Secret-Scan läuft bei jedem Push und PR auf den Default-Branch.
+- **Test-Evidenz wird erzeugt, nicht handgeschrieben.** Wo das Framework Testergebnisse meldet - etwa
+  den obigen Konformitäts-Selbsttest - stammen sie aus einem echten Lauf statt aus einer Behauptung;
+  dieselbe Disziplin verfolgen `test_gate.py` und `conformance-selftest.txt` in diesem Repo.
 
 ### Verbleibende Grenzen (ehrlich benannt)
 
 Die Flotte ist für diese Fehlerklasse **gehärtet, nicht per Konstruktion sicher.** Der Rest:
 
 1. **At-least-once-Crash-Fenster.** Stürzt das System *zwischen* Side-Effect und State-Write ab,
-   kann die Aktion beim Retry erneut auslösen (Duplikat) oder das Gate sie falsch verbuchen. Die
-   Mitigation (Idempotency-Keys, ein PENDING-zu-COMMITTED-Übergang) reduziert, aber eliminiert das
-   nicht; ein Crash zum falschen Zeitpunkt bleibt ein Fenster. Die Referenz-Mitigationen sind ein
-   Idempotency-Key oder ein zweiphasiges `PENDING`-zu-`COMMITTED`-Intent-Log.
+   steht das Gate beim nächsten Lauf noch auf `OPEN`, und die Aktion feuert **erneut** (ein Duplikat).
+   Die Mitigation (ein Idempotency-Key oder ein zweiphasiges `PENDING`-zu-`COMMITTED`-Intent-Log)
+   reduziert, aber eliminiert das nicht; ein Crash zum falschen Zeitpunkt bleibt ein Fenster.
 2. **Unbegrenztes State-Wachstum und Nebenläufigkeit.** Die Menge der gesehenen IDs des Gates wächst
    unbegrenzt, und ein gleichzeitiger Leser/Schreiber kann racen. Die Referenz-Mitigationen sind ein
    atomarer `os.replace()`-Swap, ein einzelner Writer oder SQLite im WAL-Modus; sie sind
    Mitigationen, keine Beweise.
 3. **Skill-Drift ist ein stehendes Risiko, kein gelöstes Problem.** Weil Profil-Kopien die
    kanonische Quelle verdecken, kann eine veraltete permissive Anweisung persistieren. Drift wird von
-   einer periodischen Prüfung *erkannt* und bewusst *korrigiert* (nie automatisch überschrieben,
+   einer Drift-Prüfung *erkannt* und bewusst *korrigiert* (nie automatisch überschrieben,
    wenn die neuere Kopie die nicht-kanonische ist) - aber der Schattenmechanismus, der die
    Verschiebung ermöglicht, existiert weiter.
 4. **Menschlich gebundene Übersteuerungen tauschen Sicherheit gegen Latenz.** Break-Glass ist bewusst

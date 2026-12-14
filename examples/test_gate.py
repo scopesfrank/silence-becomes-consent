@@ -30,7 +30,7 @@ from gate import (
 
 
 class FailClosedDefaults(unittest.TestCase):
-    """The five states that MUST never authorize an action."""
+    """The states that MUST never authorize an action."""
 
     def test_unanswered_request_is_not_authorized(self) -> None:
         self.assertIs(
