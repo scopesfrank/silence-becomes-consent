@@ -55,6 +55,7 @@ Two findings from that record are what make the class dangerous:
 | 7 | **Production chain: bypass flag removed.** The content-review chain had the bypass flag in its automated review/authoring steps; those are removed. (The other two parts of this fix - an absolute runner path instead of a `PATH` prefix, and having the wrapper write the review file instead of the reviewer - are **not yet applied**.) | The bypass hiding inside an automated production step - the exact "no human watching" case. | The step that runs unattended no longer switches off the layer that would stop it. |
 | 8 | **Model/provider changes are operator-only.** The canon forbids any agent, session, worker or cron job from changing a model, provider or override - not even as an error workaround - and the dispatch path exposes no model/provider option at all. | A privileged change executed inside a task that never authorized it. | It removes a whole class of "side-effect authority": a run cannot silently gain more capability than the task that started it. |
 | 9 | **Write-scoped shared state.** The shared memory store is read-shared but write-scoped (each profile writes only its own namespace); the central root is read-only for agents, except the orchestrator within an approved scope; one debugging role is write-blocked by a hook even where the tool exists. | One agent silently rewriting another's durable state - or the canon. | Enforcement is by scope and hook, not by asking the prompt nicely: a role instruction is not a control; the hook is. |
+| 10 | **No in-band override in the control itself.** The pre-tool-call guard used to carry an escape hatch: creating one specific file in the agent-writable Hermes home made it step aside - and the block message named that file. Removed: there is no override, no message names a recipe, and a self-test asserts both that the mechanism stays gone and that the core blocks still fire. | A control that the guarded party can switch off with a single write - the guard disabling itself. | A bypass any agent can create is not an escape hatch, it is the failure class itself. Enforcement the guarded party cannot reach is the only kind that holds, and the self-test keeps it from creeping back. |
 
 ## 3. What is in force now, and what is still open
 
@@ -69,6 +70,8 @@ Honest status, as of this writing:
   wrapper-writes parts of that fix are still open - see below).
 - Model/provider and write-scope controls are in force in the canon and in the dispatch path
   (changes 8-9); one contradicting skill instruction is listed under "still open".
+- The tool guard carries no in-band override, and its self-test (`tool_guard.py --selftest`) shows
+  the core blocks still fire (change 10).
 
 **Still open**
 - **Two persistent skills still recommend the bypass class.** A dispatch skill still tells agents

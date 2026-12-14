@@ -56,6 +56,11 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added (hardening breakdown)
 
+- Change 10 (EN/DE) + case study §7(f): the pre-tool-call guard's in-band override was removed on the
+  operator's decision - no file an agent can create makes the guard step aside, block messages name
+  no recipe, and the guard's new self-test (`tool_guard.py --selftest`) asserts both that the
+  mechanism stays absent and that the core blocks still fire (7/7 PASS at removal time).
+
 - `docs/hardening-changes.md` (EN) + `.de.md` (DE): a change-by-change breakdown of the fleet
   hardening since the incident - the named bypass class, each change with what it prevents and why,
   an honest "in force vs. still open" status, and the governing principle in four lines.

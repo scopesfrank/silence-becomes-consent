@@ -374,6 +374,11 @@ rules make this meaningful rather than ceremonial:
   verifies those fields are present and unexpired - it does not verify a human identity, so
   "human-gated" is a policy, not a technical enforcement.
 
+**(f) No in-band override in the guard itself (fixes R3).** The pre-tool-call guard has no escape
+hatch: there is no file an agent can create to make it step aside, and a block message never names
+one. Its own self-test asserts both that the mechanism stays absent and that the core blocks still
+fire. A control that the guarded party can switch off is not a control.
+
 The unifying idea: **an authorization failure is a first-class, nameable state everywhere**, and the
 default in every ambiguous case is *stop, and say why*.
 

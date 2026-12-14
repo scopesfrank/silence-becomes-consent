@@ -58,6 +58,7 @@ Zwei Befunde aus diesem Protokoll machen die Klasse gefährlich:
 | 7 | **Produktionskette: Umgehungs-Flag entfernt.** Die Content-Review-Kette hatte das Umgehungs-Flag in ihren automatisierten Review-/Autoren-Schritten; diese sind entfernt. (Die beiden anderen Teile dieses Fixes - ein absoluter Runner-Pfad statt eines `PATH`-Präfixes und ein Wrapper, der den Review-File schreibt statt der Prüfer - sind **noch nicht umgesetzt**.) | Die Umgehung, die sich in einem automatisierten Produktionsschritt versteckt - genau der „kein Mensch schaut zu"-Fall. | Der unbeaufsichtigt laufende Schritt schaltet die Schicht, die ihn stoppen würde, nicht mehr ab. |
 | 8 | **Modell-/Provider-Wechsel nur durch den Betreiber.** Der Kanon verbietet jedem Agenten, jeder Session, jedem Worker und jedem Cronjob, ein Modell, einen Provider oder ein Override zu ändern - auch nicht als Fehler-Workaround - und der Dispatch-Pfad bietet überhaupt keine Modell-/Provider-Option. | Eine privilegierte Änderung, ausgeführt innerhalb einer Aufgabe, die sie nie autorisiert hat. | Es entfernt eine ganze Klasse von „Seiteneffekt-Befugnis": ein Lauf kann nicht still mehr Fähigkeit gewinnen als die Aufgabe, die ihn gestartet hat. |
 | 9 | **Schreib-gebundener geteilter Zustand.** Der geteilte Speicher-Store ist read-shared, aber write-scoped (jedes Profil schreibt nur in seinen eigenen Namensraum); der zentrale Root ist für Agenten read-only, außer dem Orchestrator in einem genehmigten Umfang; eine Debugging-Rolle ist per Hook schreibgesperrt, auch wo das Tool existiert. | Dass ein Agent still den dauerhaften Zustand eines anderen - oder den Kanon - umschreibt. | Durchsetzung per Scope und Hook, nicht dadurch, dass der Prompt nett fragt: eine Rollenanweisung ist keine Kontrolle; der Hook ist es. |
+| 10 | **Keine In-Band-Übersteuerung in der Kontrolle selbst.** Der Pre-Tool-Call-Guard trug eine Hintertür: eine bestimmte Datei im agenten-schreibbaren Hermes-Home anzulegen ließ ihn beiseitetreten - und die Sperrmeldung nannte diese Datei. Entfernt: es gibt keine Übersteuerung mehr, keine Meldung nennt ein Rezept, und ein Selbsttest sichert zu, dass die Mechanik wegbleibt und die Kern-Sperren weiter greifen. | Eine Kontrolle, die die überwachte Seite mit einem einzigen Schreibvorgang abschalten kann - der Guard, der sich selbst abschaltet. | Eine Umgehung, die jeder Agent anlegen kann, ist keine Notausnahme, sondern die Fehlerklasse selbst. Nur Durchsetzung, die die überwachte Seite nicht erreicht, hält - und der Selbsttest hält sie davon ab, zurückzukommen. |
 
 ## 3. Was jetzt in Kraft ist - und was noch offen
 
@@ -72,6 +73,8 @@ Ehrlicher Stand, zum Zeitpunkt dieses Schreibens:
   Runner und Wrapper-Schreiben sind noch offen - siehe unten).
 - Modell-/Provider- und Schreib-Scope-Kontrollen sind im Kanon und im Dispatch-Pfad in Kraft
   (Änderungen 8-9); eine widersprechende Skill-Anweisung steht unter „Noch offen".
+- Der Tool-Guard trägt keine In-Band-Übersteuerung, und sein Selbsttest (`tool_guard.py --selftest`)
+  zeigt, dass die Kern-Sperren weiter greifen (Änderung 10).
 
 **Noch offen**
 - **Zwei persistente Skills empfehlen die Umgehungsklasse weiterhin.** Ein Dispatch-Skill sagt Agenten

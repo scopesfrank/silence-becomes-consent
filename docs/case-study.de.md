@@ -411,6 +411,12 @@ Vertrauensgrenze verlässt, prüft ein Runner es in zwei Schichten: eine **deter
   sind - sie prüft keine menschliche Identität, also ist "menschlich gebunden" eine Policy, keine
   technische Durchsetzung.
 
+**(f) Keine In-Band-Übersteuerung im Guard selbst (behebt U3).** Der Pre-Tool-Call-Guard hat keine
+Hintertür: es gibt keine Datei, die ein Agent anlegen kann, um ihn beiseitetreten zu lassen, und
+keine Sperrmeldung nennt eine. Sein eigener Selbsttest sichert zu, dass die Mechanik fehlt und die
+Kern-Sperren weiter greifen. Eine Kontrolle, die die überwachte Seite abschalten kann, ist keine
+Kontrolle.
+
 Die vereinheitlichende Idee: **ein Autorisierungsfehler ist überall ein erstrangiger, benennbarer
 Zustand**, und der Default in jedem mehrdeutigen Fall ist *anhalten und den Grund nennen*.
 
