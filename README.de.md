@@ -5,8 +5,10 @@
 **Eine sanitisierte Ingenieur-Fallstudie über das Verhindern unbefugter Aktionen in autonomen
 Agentensystemen.** Sie dokumentiert in acht Teilen, wie ein System aus langlaufenden autonomen
 Agenten dazu kam, eine *unbeantwortete* Genehmigungsanfrage wie ein *Ja* zu behandeln - und
-welche Governance-Regeln, technischen Kontrollen und Regressionstests gebaut wurden, um diesen
-Fehlermodus unmöglich zu machen.
+welche Governance-Regeln, technischen Kontrollen und Regressionstests darauf gebaut wurden. Sie
+behauptet **nicht**, der Fehlermodus sei unmöglich - keine Kontrolle ist absolut. Das Ziel ist,
+das System **fail-closed** zu machen, wenn das Signal fehlt, mehrdeutig oder unlesbar ist, und
+ehrlich zu benennen, was offen bleibt.
 
 > **Status: sanitisiertes Referenzprojekt.** Kein Produktivcode, keine Live-Daten, keine
 > Zugangsdaten, keine Betreiber- oder Kanal-Kennungen. Dies ist eine Rekonstruktion einer echten

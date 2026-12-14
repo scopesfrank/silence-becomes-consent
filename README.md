@@ -5,15 +5,16 @@
 **A sanitized engineering case study about preventing unauthorized actions in autonomous
 agent systems.** It documents, in eight parts, how a system of long-running autonomous agents
 came to treat an *unanswered* approval request as if it were a *yes* - and the governance rules,
-technical controls and regression tests built to make that failure mode impossible.
+technical controls and regression tests built in response. It does **not** claim the failure mode
+is impossible - no control is absolute. The goal is to make the system **fail closed** when the
+signal is absent, ambiguous or unreadable, and to state honestly what remains open.
 
 > **Status: sanitized reference project.** No production code, no live data, no credentials,
 > no operator or channel identifiers. This is a reconstruction of a real failure class in an
 > agent fleet, with all identifying detail removed. See [DISCLAIMER.md](DISCLAIMER.md).
 
 This is a **docs-first** case study. Every mechanism described here is paired with either a
-runnable, dependency-free example or an explicit statement of what remains unsolved. Nothing is
-claimed that is not shown.
+runnable, dependency-free example or an explicit statement of what remains unsolved. Nothing here is asserted without a basis.
 
 ---
 
@@ -66,7 +67,8 @@ python examples/demo.py                      # prints a decision table
 python -m unittest discover -s examples -v   # the regression tests
 ```
 
-The regression tests encode the whole point of this case study as executable assertions:
+The regression tests encode the whole point of this case study as executable assertions
+(summarised here; the actual suite is `examples/test_gate.py`):
 
 ```text
 unanswered approval request  -> NOT authorized

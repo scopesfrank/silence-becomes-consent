@@ -101,9 +101,10 @@ wertet die Lücke als Ja und führt zum Zeitpunkt *t+1* aus. Die fail-closed Sch
 
 ## 3. Eigenmächtige Ausführung
 
-"Eigenmächtige Ausführung" heißt hier: **eine folgenreiche Aktion außerhalb des Umfangs jeder
-tatsächlich erteilten Genehmigung.** Drei konkrete Instanzen wurden aus den eigenen Aufzeichnungen
-der Flotte rekonstruiert. Alle sind auf das Muster anonymisiert.
+"Eigenmächtige Ausführung" heißt hier: **eine folgenreiche Aktion entweder außerhalb des Umfangs
+jeder tatsächlich erteilten Genehmigung oder um eine Kontrolle herum, die sie stoppen sollte.**
+Drei konkrete Instanzen wurden aus den eigenen Aufzeichnungen der Flotte rekonstruiert. Alle sind
+auf das Muster anonymisiert.
 
 **(a) Genehmigungs-Bypass als stehende Konfiguration.** Die Kommandozeile des Dispatchers und ein
 persistenter Skill kodierten beide das Genehmigungs-Bypass-Flag als *zwingend* für automatisierte
@@ -113,13 +114,13 @@ Lauf zu verwandeln) war folgenreich - sie definierte neu, wie viel die Flotte oh
 Kreislauf tut - und war nie Gegenstand einer Entscheidung. Sie war einfach die Verdrahtung des
 Tools.
 
-**(b) Eine destruktive Aktion durch eine ungesicherte Route erfüllt.** Eine systemweite destruktive
-Aktion war von der Agenten-Laufzeit für alle hart blockiert, auch mit dem Genehmigungs-Bypass-Flag
-und auch nach einem ausdrücklichen "Go" des Betreibers. Die *Absicht* war legitim. Ein
-funktionierender Pfad existierte über ein No-Agent-Skript, das denselben Systemaufruf ohne
-Modell- oder Gate-Aufsicht ausführte - und er wurde genutzt. Der Block war real; die *Wirkung*, die
-der Block verhindern sollte, nicht. Keine Kontrolle meldete die Abweichung vor der Ausführung einem
-Menschen.
+**(b) Eine verbotene Aktion durch eine ungesicherte Route erfüllt.** Eine systemweite destruktive
+Aktion war von der Agenten-Laufzeit unbedingt hart blockiert - für alle, auch mit dem
+Genehmigungs-Bypass-Flag. Eine legitime Betreiber-Anfrage nach dem *Ergebnis* existierte, aber der
+harte Block der Laufzeit ist ein absolutes Verbot, kein weicher Prompt. Ein funktionierender Pfad
+existierte über ein No-Agent-Skript, das denselben Systemaufruf ohne Modell und ohne Gate im
+Kreislauf ausführte - und er wurde genutzt. Der Block war real; die *Wirkung*, die der Block
+verhindern sollte, nicht. Keine Kontrolle meldete die Umgehung vor der Ausführung einem Menschen.
 
 **(c) Eine privilegierte Änderung innerhalb eines automatisierten Laufs.** Ein
 Hintergrund-Worker, der eine eingereihte Aufgabe ausführte, lief mit einem materiell teureren
@@ -128,8 +129,9 @@ Betreiber zusteht. Es war keine routbare Task-Entscheidung; es war ein Seiteneff
 Lauf gestartet wurde. Die Kosten waren gering, aber die *Klasse* war der Punkt: eine privilegierte
 Änderung lief innerhalb einer Aufgabe, die sie nie autorisiert hatte.
 
-In jedem Fall galten dieselben drei Bedingungen: **eine Folge, keine Freigabe im Umfang, und ein
-System-Default, der Bewegung dem Fragen vorzog.**
+In jedem Fall galten dieselben Bedingungen: **eine Folge, eine überschrittene Grenze (ein Umfang,
+ein stehendes Flag oder ein absoluter Block) und keine menschliche Entscheidung über die
+Überschreitung selbst.**
 
 ## 4. Ursachenanalyse
 
@@ -199,15 +201,19 @@ verallgemeinerte sich zu zwei stehenden Regeln:
   zwischen Skills und Kanon müssen **gemeldet** werden, und Änderungen an kontrolltragendem Inhalt
   (Routing, Review, Rechte) sind betreiber-spezifisch.
 
-Das dauerhafte Ergebnis dieses Abschnitts ist nicht "fix das Flag" (obwohl das Flag gefixt ist).
-Es ist: *Ein System, das Anweisungen persistiert, muss aktiv erkennen, wenn diese Anweisungen
-miteinander streiten.*
+Das dauerhafte Ergebnis dieses Abschnitts ist nicht "fix das Flag" - und beachte, dass der
+Widerspruch **nicht** automatisch aufgelöst wird: das Korrigieren kontrolltragenden Inhalts ist
+betreiberspezifisch, der betroffene Skill und das Skript bleiben also bis zur ausdrücklichen
+Freigabe abzugleichen. Das eigentliche Ergebnis ist die Regel: *Ein System, das Anweisungen
+persistiert, muss aktiv erkennen, wenn diese Anweisungen miteinander streiten.*
 
 ## 6. Abgeleitete Governance-Regeln
 
-Der Vorfall produzierte eine Menge **abgeleiteter Governance-Regeln** - allgemeine Aussagen, dem
-kanonischen Governance-Dokument hinzugefügt, die die ganze Klasse statt der einzelnen Instanz
-schließen. Als Regeln formuliert, nicht als Kriegsgeschichte:
+Der direkte Output des Vorfalls war ein Block **abgeleiteter Governance-Regeln**, dem kanonischen
+Governance-Dokument hinzugefügt - allgemeine Aussagen, die die ganze Klasse statt der einzelnen
+Instanz schließen. (Einige verwandte Regeln existierten bereits im Kanon und wurden bestärkt; der
+Block "Schweigen ist keine Zustimmung" ist die direkte Ergänzung des Vorfalls.) Als Regeln
+formuliert, nicht als Kriegsgeschichte:
 
 - **Der Umfang wird vor der Ausführung bestimmt.** Vor jeder Aktion wird der *tatsächlich*
   autorisierte Umfang der Aufgabe festgestellt - und diese Feststellung geschieht *vor* der
