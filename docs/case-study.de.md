@@ -80,7 +80,8 @@ Die Abschottung geschah in Schritten; die Schritte selbst sind das Thema der Beg
 - Schreibvorgänge *über den Dispatch-Pfad* wurden hinter einen Wrapper gezogen, der Operation, Pfad
   und Wurzel prüft, bevor etwas geschrieben wird;
 - der geteilte Zustand wurde write-scoped, und eine Rolle per Hook read-only gestellt;
-- Netzwerk-Egress wurde per Allowlist begrenzt;
+- weitere Abschottung nach Angabe des Betreibers, etwa eine Egress-Allowlist - aufgeführt, weil sie
+  zur Abfolge gehört, gekennzeichnet als *berichtet* statt belegt (siehe Abschnitt 8);
 - Modell- und Provider-Wechsel wurden betreiber-spezifisch.
 
 Zwei Konsequenzen dieser Prämisse sind es wert, klar benannt zu werden:
@@ -373,13 +374,7 @@ blockierte Aktion" zu einem echten, nicht verhandelbaren Zustand macht statt zu 
 (Ihr eigener Rest - ein zweiter Pfad daran vorbei - ist in Abschnitt 3 dokumentiert und in
 Abschnitt 8 als Grenze geführt.)
 
-**(e) Egress-Allow-Listing (behebt U2, U3).** Netzwerk-Egress geht durch einen Proxy, der nur HTTPS
-zu einer expliziten Allow-Liste erlaubt; einfaches HTTP wird verweigert und unbekannte Hosts liefern
-einen Fehler. Ein Agent kann keinen neuen Host "zum Fortschritt" erreichen; er erreicht nur, was
-bereits freigegeben ist. Fehler werden gemeldet, nicht umgangen. (Beobachtetes Verhalten des privaten
-Systems; für diese Kontrolle gibt es in diesem Repository kein Artefakt.)
-
-**(f) Ein zweischichtiges Konformitäts-Gate für ausgehende Arbeit (behebt U1, U4).** Bevor etwas die
+**(e) Ein zweischichtiges Konformitäts-Gate für ausgehende Arbeit (behebt U1, U4).** Bevor etwas die
 Vertrauensgrenze verlässt, prüft ein Runner es in zwei Schichten: eine **deterministische Schicht**
 (Vollständigkeit, Duplikate, Veraltung, Schema-Drift, Wertebereiche, Lineage, Secret-/Transport-Checks
 - liefert einen harten Block) und eine **Attestierungs-Schicht** (eine Menge benannter Kontrollen, die
@@ -472,6 +467,9 @@ Die Flotte ist für diese Fehlerklasse **gehärtet, nicht per Konstruktion siche
    über einen zweiten, ungesicherten Pfad zum selben Effekt (Abschnitt 3(b)). Kontrollen sind pro
    *Wirkung* zu bewerten, nicht pro Werkzeug: das Werkzeug zu blockieren, nach dem der Agent zuerst
    griff, ist nicht dasselbe wie den Effekt zu verhindern.
+8. **Manche berichteten Kontrollen haben hier kein Artefakt.** Die Egress-Allowlist gehört zur
+   Abfolge der Abschottung nach Angabe des Betreibers, aber dieses Repository enthält kein Artefakt
+   dafür - sie ist *berichtet*, nicht belegt, und von hier aus nicht unabhängig prüfbar.
 
 Die Schlusslektion in einer Zeile: **Ein autonomes System ist in dem Maße sicher, in dem ein
 fehlendes, mehrdeutiges oder unlesbares Signal es zuverlässig stoppt - und die beiden Dinge, die es

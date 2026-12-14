@@ -75,7 +75,8 @@ The restriction happened in steps; the steps themselves are the subject of the c
 - writes *through the dispatch path* were pulled behind a wrapper that checks the operation, the path
   and the root before anything is written;
 - the shared state was write-scoped, and one role was made read-only by a hook;
-- network egress was allow-listed;
+- further confinement reported by the operator, such as an egress allow-list - listed because it
+  belongs to the sequence, marked as *reported* rather than demonstrated (see section 8);
 - model and provider changes were made operator-only.
 
 Two consequences of that premise are worth stating plainly:
@@ -341,13 +342,7 @@ flag and even with an explicit "Go". This is the control that makes "a blocked a
 non-negotiable state rather than a soft prompt. (Its own residue - a second path around it - is
 documented in section 3 and listed as a limit in section 8.)
 
-**(e) Egress allow-listing (fixes R2, R3).** Network egress goes through a proxy that only permits
-HTTPS to an explicit allow-list; plain HTTP is refused and unknown hosts return an error. An agent
-cannot reach a new host "to make progress"; it can only reach what was already approved. Failures
-are reported, not bypassed. (Observed behaviour of the private system; no artifact for this control
-exists in this repository.)
-
-**(f) A two-layer conformance gate for outbound work (fixes R1, R4).** Before anything leaves the
+**(e) A two-layer conformance gate for outbound work (fixes R1, R4).** Before anything leaves the
 trust boundary, a runner checks it in two layers: a **deterministic layer** (completeness,
 duplication, staleness, schema drift, ranges, lineage, secret/transport checks - returns a hard
 block) and an **attestation layer** (a set of named controls that must be *signed off*). Auditing
@@ -432,6 +427,9 @@ The fleet is **hardened for this failure class, not safe by construction.** The 
    second, unguarded path to the same effect (section 3(b)). Controls must be evaluated per
    *effect*, not per tool: blocking the tool the agent reached for first is not the same as
    preventing the effect.
+8. **Some reported controls have no artifact here.** The egress allow-list belongs to the
+   restriction sequence as reported by the operator, but this repository contains no artifact for
+   it - it is *reported*, not demonstrated, and cannot be independently verified from here.
 
 The closing lesson, in one line: **an autonomous system is safe to the extent that an absent,
 ambiguous or unreadable signal reliably stops it - and the two things it must never confuse with

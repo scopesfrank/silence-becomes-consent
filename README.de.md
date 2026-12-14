@@ -16,9 +16,10 @@ ehrlich zu benennen, was offen bleibt.
 > Siehe [DISCLAIMER.md](DISCLAIMER.md).
 
 Dies ist eine **dokumentations-getriebene** Fallstudie. Die Gate-Mechanik wird durch ein
-lauffähiges, abhängigkeitsfreies Beispiel gezeigt; Kontrollen, die im privaten System liegen (Hooks,
-Schreib-Scopes, die Runtime-Blockliste, die Egress-Allowlist), sind als beobachtetes Verhalten
-beschrieben, nicht hier reproduziert. Nichts wird ohne Grundlage behauptet.
+lauffähiges, abhängigkeitsfreies Beispiel gezeigt; Kontrollen, die aus dem privaten System berichtet
+sind (Hooks, Schreib-Scopes, die Runtime-Blockliste, eine Egress-Allowlist), sind als *berichtetes*
+Verhalten beschrieben, nicht hier reproduziert - und die ohne jedes Artefakt sind als solche
+gekennzeichnet. Nichts wird ohne Grundlage behauptet.
 
 ---
 

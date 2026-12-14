@@ -14,9 +14,9 @@ signal is absent, ambiguous or unreadable, and to state honestly what remains op
 > agent fleet, with all identifying detail removed. See [DISCLAIMER.md](DISCLAIMER.md).
 
 This is a **docs-first** case study. The gate mechanics are demonstrated by a runnable,
-dependency-free example; controls that live in the private system (hooks, write-scopes, the runtime
-blocklist, the egress allow-list) are described as observed behaviour, not reproduced here. Nothing
-is asserted without a basis.
+dependency-free example; controls reported from the private system (hooks, write-scopes, the runtime
+blocklist, an egress allow-list) are described as *reported* behaviour, not reproduced here - and the
+ones with no artifact at all are marked as such. Nothing is asserted without a basis.
 
 ---
 
