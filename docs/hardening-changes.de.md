@@ -70,7 +70,8 @@ Ehrlicher Stand, zum Zeitpunkt dieses Schreibens:
 - Der Regressionswächter existiert und ist ausführbar (Änderung 5).
 - Die Produktions-Review-Kette trägt das Umgehungs-Flag nicht mehr (Änderung 7; die Teile absoluter
   Runner und Wrapper-Schreiben sind noch offen - siehe unten).
-- Modell-/Provider- und Schreib-Scope-Kontrollen sind in Kraft (Änderungen 8-9).
+- Modell-/Provider- und Schreib-Scope-Kontrollen sind im Kanon und im Dispatch-Pfad in Kraft
+  (Änderungen 8-9); eine widersprechende Skill-Anweisung steht unter „Noch offen".
 
 **Noch offen**
 - **Zwei persistente Skills empfehlen die Umgehungsklasse weiterhin.** Ein Dispatch-Skill sagt Agenten
@@ -81,6 +82,10 @@ Ehrlicher Stand, zum Zeitpunkt dieses Schreibens:
 - **Zwei Teile des Produktionsketten-Fixes sind noch offen.** Die Kette löst den Runner noch über ein
   `PATH`-Präfix statt über einen absoluten Pfad auf, und den Review-File schreibt noch der Prüfer
   statt des Wrappers.
+- **Ein dritter Skill widerspricht der Modell-/Provider-Regel.** Das Fleet-Setup-Skill beschreibt
+  weiterhin, wie man ein Modell oder einen Provider über Profil-, Cron- und Fallback-Konfiguration
+  ändert - genau das, was der Kanon Agenten verbietet. Wie die beiden oben ist dieser Widerspruch
+  offen und nur vom Betreiber zu korrigieren.
 - **Der Wächter ist, korrekterweise, noch nicht grün.** Ein Scan der ausführbaren Aufrufstellen meldet
   aktuell offene Fundstellen; sie umfassen Dokumentation, die die Umgehungsklasse nennt (und als
   begründete Ausnahme eingetragen werden muss), ebenso wie die obigen Skills, die sie aktiv empfehlen.

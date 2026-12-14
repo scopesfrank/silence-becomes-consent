@@ -4,10 +4,18 @@
 
 A sanitized engineering case study, in eight parts. The names of roles are kept (orchestrator,
 specialist, dispatcher, worker, cron job); everything identifying - the operator, machine paths,
-channel and session ids, real filenames, credentials - is removed. The mechanisms and their
-failure modes are described exactly as they behaved. Claims about the private system that have no
-artifact in this repository (for example the network egress policy) are reported as observed
-behaviour, not as something reproducible from here.
+channel and session ids, real filenames, credentials - is removed.
+
+**Evidence status.** Not every part of this document is equally verifiable, and it is worth being
+explicit about which is which:
+
+| Part | Status |
+|---|---|
+| The gate states, the failure model and `examples/` | **Reproducible here** - runnable, dependency-free code |
+| The conformance gate's self-test | **Reproduced here** as a captured run (`docs/test-evidence/`) |
+| The historical instances (section 3), the contradicting skill instructions (section 5), the control behaviours (section 7) and the design premise (section 1a) | **Reported** - reconstructed from the operator's records of the private system. Those records are not part of this repository, so these parts are the operator's account, not something this repository can independently verify. |
+
+Nothing below claims more evidence than this table allows.
 
 ---
 

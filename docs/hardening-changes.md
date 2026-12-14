@@ -67,7 +67,8 @@ Honest status, as of this writing:
 - The regression guard exists and is runnable (change 5).
 - The production review chain no longer carries the bypass flag (change 7; the absolute-runner and
   wrapper-writes parts of that fix are still open - see below).
-- Model/provider and write-scope controls are in force (changes 8-9).
+- Model/provider and write-scope controls are in force in the canon and in the dispatch path
+  (changes 8-9); one contradicting skill instruction is listed under "still open".
 
 **Still open**
 - **Two persistent skills still recommend the bypass class.** A dispatch skill still tells agents
@@ -78,6 +79,10 @@ Honest status, as of this writing:
 - **Two parts of the production-chain fix are still open.** The chain still resolves the runner via
   a `PATH` prefix rather than an absolute path, and the reviewer still writes the review file itself
   rather than the wrapper.
+- **A third skill contradicts the model/provider rule.** The fleet-setup skill still describes
+  changing a model or provider through profile, cron and fallback configuration - exactly what the
+  canon forbids agents to do. Like the two above, this contradiction is open and operator-only to
+  correct.
 - **The guard is, correctly, not yet green.** A scan of the executable call sites currently reports
   open findings; they include documentation that names the bypass class (which must be listed as
   justified exceptions) as well as the skills above, which actively recommend it. The guard

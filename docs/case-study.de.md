@@ -4,10 +4,18 @@
 
 Eine sanitisierte Ingenieur-Fallstudie in acht Teilen. Die Rollennamen bleiben erhalten
 (Orchestrator, Spezialist, Dispatcher, Worker, Cronjob); alles Identifizierende - der Betreiber,
-Maschinenpfade, Kanal- und Session-Kennungen, echte Dateinamen, Zugangsdaten - ist entfernt. Die Mechanismen und
-ihre Fehlermodi sind genau so beschrieben, wie sie sich verhalten haben. Aussagen über das private
-System, für die es hier kein Artefakt gibt (etwa die Netzwerk-Egress-Policy), sind als beobachtetes
-Verhalten berichtet, nicht als von hier aus reproduzierbar.
+Maschinenpfade, Kanal- und Session-Kennungen, echte Dateinamen, Zugangsdaten - ist entfernt.
+
+**Belegstatus.** Nicht jeder Teil dieses Dokuments ist gleich gut prüfbar, und es lohnt sich,
+explizit zu machen, was was ist:
+
+| Teil | Status |
+|---|---|
+| Die Gate-Zustände, das Fehlermodell und `examples/` | **Hier reproduzierbar** - lauffähiger, abhängigkeitsfreier Code |
+| Der Selbsttest des Konformitäts-Gates | **Hier reproduziert** als festgehaltener Lauf (`docs/test-evidence/`) |
+| Die historischen Instanzen (Abschnitt 3), die widersprechenden Skill-Anweisungen (Abschnitt 5), die Kontrollwirkungen (Abschnitt 7) und die Design-Prämisse (Abschnitt 1a) | **Berichtet** - rekonstruiert aus den Aufzeichnungen des Betreibers über das private System. Diese Aufzeichnungen sind nicht Teil dieses Repositories; diese Teile sind also der Bericht des Betreibers, nicht etwas, das dieses Repository unabhängig prüfen kann. |
+
+Nichts weiter unten beansprucht mehr Belege, als diese Tabelle zulässt.
 
 ---
 
