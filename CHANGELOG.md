@@ -50,8 +50,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
   control doubling as a measurement point. States plainly that the design intent is the operator's
   stated premise, not something the artifacts alone prove.
 - `docs/diagrams/restriction-ladder.svg`: the six restriction steps from open-by-design to scoped
-  and locked. (The former path `docs/diagrams/confinement-ladder.svg` now holds a one-line rename
-  stub so an old link cannot break; it can be removed when convenient.)
+  and locked. (Renamed from `confinement-ladder.svg`; the old path was removed - nothing linked
+  to it.)
 - `docs/hardening-changes.md` / `.de.md`: linked the changes to the restriction sequence.
 
 ### Added (hardening breakdown)

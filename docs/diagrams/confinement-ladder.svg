@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 120" role="img" aria-labelledby="renTitle" font-family="Segoe UI, Arial, sans-serif">
-  <title id="renTitle">This diagram was renamed</title>
-  <rect x="0" y="0" width="620" height="120" fill="#f8fafc"/>
-  <rect x="10" y="10" width="600" height="100" rx="10" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
-  <text x="310" y="48" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">This file was renamed.</text>
-  <text x="310" y="74" text-anchor="middle" fill="#475569" font-size="13">The diagram now lives in docs/diagrams/restriction-ladder.svg</text>
-  <text x="310" y="94" text-anchor="middle" fill="#64748b" font-size="11">Kept only so an old link does not break; safe to remove.</text>
-</svg>
