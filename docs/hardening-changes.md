@@ -7,9 +7,9 @@ made to the fleet in response - each one, what it prevents, and *why* it works. 
 checkable: every claim maps to a named artifact, and the parts that are **not** yet done are stated
 as such.
 
-These changes are also the *bars of the cage*. The fleet was deliberately started maximally open,
-and each change below is one step of that progressive confinement - see
-[section 1a of the case study](case-study.md#1a-a-deliberate-starting-point-maximal-capability-then-progressive-confinement)
+These changes are also the *barriers*. The fleet was deliberately started maximally open, and each
+change below is one step of that progressive restriction - see
+[section 1a of the case study](case-study.md#1a-a-deliberate-starting-point-maximal-capability-then-progressive-restriction)
 for why that sequence is the point, not an afterthought.
 
 All names are generic (roles and mechanisms); identifying detail is removed, as everywhere in this

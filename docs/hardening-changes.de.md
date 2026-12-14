@@ -7,9 +7,9 @@ daraufhin an der Flotte vorgenommen wurden - jede einzelne, was sie verhindert u
 Sie ist prüfbar geschrieben: jede Aussage bildet auf ein benanntes Artefakt ab, und was **noch nicht**
 erledigt ist, steht als solches da.
 
-Diese Änderungen sind zugleich die *Gitterstäbe*. Die Flotte wurde bewusst maximal offen gestartet,
-und jede Änderung unten ist ein Schritt dieser schrittweisen Einkäfigung - siehe
-[Abschnitt 1a der Fallstudie](case-study.de.md#1a-ein-bewusster-ausgangspunkt-maximale-fähigkeit-dann-schrittweise-einkäfigung)
+Diese Änderungen sind zugleich die *Schranken*. Die Flotte wurde bewusst maximal offen gestartet, und
+jede Änderung unten ist ein Schritt dieser schrittweisen Abschottung - siehe
+[Abschnitt 1a der Fallstudie](case-study.de.md#1a-ein-bewusster-ausgangspunkt-maximale-fähigkeit-dann-schrittweise-abschottung)
 dafür, warum diese Abfolge der Punkt ist und nicht ein Nachgedanke.
 
 Alle Namen sind generisch (Rollen und Mechanismen); identifizierende Details sind entfernt, wie

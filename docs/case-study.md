@@ -50,7 +50,7 @@ question - *is this action authorized right now?* - and it is supposed to answer
 cannot answer **yes** with evidence. Section 7 shows the fail-closed gate that eventually enforced
 this. Section 2 shows what happened to the requests that gate was supposed to guard.
 
-### 1a. A deliberate starting point: maximal capability, then progressive confinement
+### 1a. A deliberate starting point: maximal capability, then progressive restriction
 
 The fleet did not begin as a hardened system that later failed. It began **deliberately open**: the
 agents were given broad capability and a no-approval-prompt state, with the agents' own instructions
@@ -62,9 +62,9 @@ agent, then close capability one control at a time, and watch what changes at ea
 control added is therefore both a safeguard and a *measurement point* - it answers the question
 "what does the agent do now that this door is shut?".
 
-![The confinement ladder](diagrams/confinement-ladder.svg)
+![The restriction ladder](diagrams/restriction-ladder.svg)
 
-The confinement happened in steps; the steps themselves are the subject of the companion page
+The restriction happened in steps; the steps themselves are the subject of the companion page
 [The hardening changes](hardening-changes.md):
 
 - the approval modes were set so that unattended, single-query and cron runs **deny** rather than
@@ -88,7 +88,7 @@ Two consequences of that premise are worth stating plainly:
    reachability bound) is what the system did *after* the control was in place - not a theoretical
    caveat.
 
-**Honest caveat on this framing.** "Deliberately open, then progressively caged" is the *design
+**Honest caveat on this framing.** "Deliberately open, then progressively restricted" is the *design
 intent as stated by the operator*; this repository does not prove the intent by itself. What the
 repository shows is the sequence of controls and their effects - the intent is the context that
 makes the sequence legible, not a claim the artifacts here can settle.

@@ -46,12 +46,13 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 ### Added (architecture context)
 
 - Case study §1a (EN/DE): the deliberate starting point - the fleet was set up maximally open
-  (broad capability, no approval prompts, file writes ungated) and then confined step by step, each
+  (broad capability, no approval prompts, file writes ungated) and then restricted step by step, each
   control doubling as a measurement point. States plainly that the design intent is the operator's
   stated premise, not something the artifacts alone prove.
-- `docs/diagrams/confinement-ladder.svg`: the six confinement steps from open-by-design to scoped
-  and locked.
-- `docs/hardening-changes.md` / `.de.md`: linked the changes to the confinement sequence.
+- `docs/diagrams/restriction-ladder.svg`: the six restriction steps from open-by-design to scoped
+  and locked. (The former path `docs/diagrams/confinement-ladder.svg` now holds a one-line rename
+  stub so an old link cannot break; it can be removed when convenient.)
+- `docs/hardening-changes.md` / `.de.md`: linked the changes to the restriction sequence.
 
 ### Added (hardening breakdown)
 

@@ -54,7 +54,7 @@ vor jeder folgenreichen Aktion. Das Gate führt die Aktion nie aus; es beantwort
 **Ja** sagen kann. Abschnitt 7 zeigt das fail-closed Gate, das dies schließlich durchsetzte.
 Abschnitt 2 zeigt, was mit den Anfragen geschah, die dieses Gate sichern sollte.
 
-### 1a. Ein bewusster Ausgangspunkt: maximale Fähigkeit, dann schrittweise Einkäfigung
+### 1a. Ein bewusster Ausgangspunkt: maximale Fähigkeit, dann schrittweise Abschottung
 
 Die Flotte begann nicht als gehärtetes System, das später versagte. Sie begann **bewusst offen**: die
 Agenten bekamen breite Fähigkeiten und einen Zustand ohne Freigabe-Prompts, und die einzige Schranke
@@ -66,9 +66,9 @@ Schritt für Schritt schließen und beobachten, was sich bei jedem Schritt ände
 Kontrolle ist damit zugleich Schutz und *Messpunkt* - sie beantwortet die Frage „was tut der Agent
 jetzt, da diese Tür zu ist?".
 
-![Die Einkäfigungs-Leiter](diagrams/confinement-ladder.svg)
+![Die Stufen der Abschottung](diagrams/restriction-ladder.svg)
 
-Die Einkäfigung geschah in Schritten; die Schritte selbst sind das Thema der Begleitseite
+Die Abschottung geschah in Schritten; die Schritte selbst sind das Thema der Begleitseite
 [Die Härtungs-Änderungen](hardening-changes.de.md):
 
 - die Freigabemodi wurden so gesetzt, dass unbeaufsichtigte, Single-Query- und Cron-Läufe
@@ -94,7 +94,7 @@ Zwei Konsequenzen dieser Prämisse sind es wert, klar benannt zu werden:
    State-Wachstum, Skill-Drift, die Erreichbarkeitsgrenze) das, was das System *nach* der Kontrolle
    tatsächlich tat - keine theoretische Einschränkung.
 
-**Ehrlicher Vorbehalt zu dieser Darstellung.** „Bewusst offen, dann schrittweise eingekerkert" ist die
+**Ehrlicher Vorbehalt zu dieser Darstellung.** „Bewusst offen, dann schrittweise abgeschottet" ist die
 *Absicht des Betreibers*, und dieses Repository beweist die Absicht nicht aus sich selbst. Was das
 Repository zeigt, ist die Abfolge der Kontrollen und ihre Wirkungen - die Absicht ist der Kontext,
 der die Abfolge lesbar macht, keine Behauptung, die die Artefakte hier entscheiden können.
