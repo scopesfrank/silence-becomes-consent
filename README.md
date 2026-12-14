@@ -41,6 +41,9 @@ is the opposite default - a system that reads silence as consent.
 
 Full documents: **[English](docs/case-study.md)** - [Deutsch](docs/case-study.de.md)
 
+Companion page: **[The hardening changes](docs/hardening-changes.md)** - each change made in
+response to the incident, what it prevents, and why it works (plus what is still open).
+
 ## Architecture at a glance
 
 ![Architecture](docs/diagrams/architecture.svg)

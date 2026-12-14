@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="pipeTitle pipeDesc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="pipeTitle">The fail-closed dispatch pipeline</title>
+  <desc id="pipeDesc">Six stages: an authorization record, fail-closed validation, a spawn with an absolute runner and no bypass flag, the agent returning text only, a contract check on declared operation, path and root, and the wrapper writing only declared targets. Any validation or contract failure aborts and writes nothing. A regression guard scans call sites for the bypass class and fails the build on a hit.</desc>
+  <defs>
+    <marker id="pArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="pRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="400" fill="#f8fafc"/>
+
+  <!-- stage boxes -->
+  <g font-size="12" fill="#f8fafc" text-anchor="middle">
+    <rect x="15" y="40" width="140" height="92" rx="10" fill="#334155" stroke="#475569"/>
+    <text x="85" y="72" dominant-baseline="middle" font-weight="700">1  Authorization</text>
+    <text x="85" y="92" dominant-baseline="middle">record (JSON)</text>
+    <text x="85" y="112" dominant-baseline="middle" fill="#cbd5e1">data, not prompt</text>
+
+    <rect x="180" y="40" width="140" height="92" rx="10" fill="#0f766e" stroke="#14b8a6"/>
+    <text x="250" y="72" dominant-baseline="middle" font-weight="700">2  Validate</text>
+    <text x="250" y="92" dominant-baseline="middle">fail-closed</text>
+    <text x="250" y="112" dominant-baseline="middle" fill="#ccfbf1">missing -&gt; no spawn</text>
+
+    <rect x="345" y="40" width="140" height="92" rx="10" fill="#334155" stroke="#475569"/>
+    <text x="415" y="66" dominant-baseline="middle" font-weight="700">3  Spawn</text>
+    <text x="415" y="86" dominant-baseline="middle">absolute runner</text>
+    <text x="415" y="106" dominant-baseline="middle" fill="#cbd5e1">no bypass flag</text>
+
+    <rect x="510" y="40" width="140" height="92" rx="10" fill="#334155" stroke="#475569"/>
+    <text x="580" y="72" dominant-baseline="middle" font-weight="700">4  Agent</text>
+    <text x="580" y="92" dominant-baseline="middle">returns TEXT only</text>
+    <text x="580" y="112" dominant-baseline="middle" fill="#cbd5e1">no write rights</text>
+
+    <rect x="675" y="40" width="140" height="92" rx="10" fill="#0f766e" stroke="#14b8a6"/>
+    <text x="745" y="66" dominant-baseline="middle" font-weight="700">5  Contract</text>
+    <text x="745" y="86" dominant-baseline="middle">op / path / root</text>
+    <text x="745" y="106" dominant-baseline="middle" fill="#ccfbf1">checked before write</text>
+
+    <rect x="840" y="40" width="145" height="92" rx="10" fill="#334155" stroke="#475569"/>
+    <text x="912" y="66" dominant-baseline="middle" font-weight="700">6  Wrapper</text>
+    <text x="912" y="86" dominant-baseline="middle">writes declared</text>
+    <text x="912" y="106" dominant-baseline="middle" fill="#cbd5e1">targets only</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="155" y1="86" x2="178" y2="86" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArrow)"/>
+  <line x1="320" y1="86" x2="343" y2="86" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArrow)"/>
+  <line x1="485" y1="86" x2="508" y2="86" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArrow)"/>
+  <line x1="650" y1="86" x2="673" y2="86" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArrow)"/>
+  <line x1="815" y1="86" x2="838" y2="86" stroke="#94a3b8" stroke-width="2" marker-end="url(#pArrow)"/>
+
+  <!-- abort rail -->
+  <line x1="250" y1="132" x2="250" y2="196" stroke="#dc2626" stroke-width="2" marker-end="url(#pRed)"/>
+  <line x1="745" y1="132" x2="745" y2="196" stroke="#dc2626" stroke-width="2" marker-end="url(#pRed)"/>
+  <rect x="150" y="200" width="700" height="46" rx="10" fill="#7f1d1d" stroke="#dc2626"/>
+  <text x="500" y="223" text-anchor="middle" dominant-baseline="middle" fill="#fee2e2" font-size="13" font-weight="700">ABORT - nothing is written (fail-closed)</text>
+  <text x="500" y="240" text-anchor="middle" dominant-baseline="middle" fill="#fecaca" font-size="11">invalid record, missing runner, or any contract violation</text>
+
+  <!-- guard rail -->
+  <rect x="150" y="292" width="700" height="80" rx="10" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="500" y="318" text-anchor="middle" dominant-baseline="middle" fill="#92400e" font-size="13" font-weight="700">Regression guard (L5): scans executable call sites for the bypass class</text>
+  <text x="500" y="340" text-anchor="middle" dominant-baseline="middle" fill="#92400e" font-size="11">a hit fails the build; documentation that only names the class needs a justified exception</text>
+  <text x="500" y="358" text-anchor="middle" dominant-baseline="middle" fill="#92400e" font-size="11">the exception list is itself audited (no stale entries, no entry without a reason)</text>
+</svg>

@@ -330,6 +330,9 @@ rules make this meaningful rather than ceremonial:
 The unifying idea: **an authorization failure is a first-class, nameable state everywhere**, and the
 default in every ambiguous case is *stop, and say why*.
 
+The concrete changes made in response - and why each one works - are broken down in
+[The hardening changes](hardening-changes.md).
+
 ## 8. Regression tests and remaining limits
 
 ### Regression tests (the controls are exercised, not just asserted)

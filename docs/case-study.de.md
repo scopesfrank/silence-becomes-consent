@@ -363,6 +363,9 @@ Vertrauensgrenze verlässt, prüft ein Runner es in zwei Schichten: eine **deter
 Die vereinheitlichende Idee: **ein Autorisierungsfehler ist überall ein erstrangiger, benennbarer
 Zustand**, und der Default in jedem mehrdeutigen Fall ist *anhalten und den Grund nennen*.
 
+Die konkreten Änderungen als Reaktion - und warum jede wirkt - sind in
+[Die Härtungs-Änderungen](hardening-changes.de.md) aufgeschlüsselt.
+
 ## 8. Regressionstests und verbleibende Grenzen
 
 ### Regressionstests (die Kontrollen werden ausgeübt, nicht nur behauptet)

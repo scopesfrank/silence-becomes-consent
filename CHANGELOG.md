@@ -43,6 +43,16 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 - README: removed the "known-good" effectiveness claim and the unsupported "mis-record" wording.
 - Independent re-review by a second provider: `VERDICT: PASS`.
 
+### Added (hardening breakdown)
+
+- `docs/hardening-changes.md` (EN) + `.de.md` (DE): a change-by-change breakdown of the fleet
+  hardening since the incident - the named bypass class, each change with what it prevents and why,
+  an honest "in force vs. still open" status, and the governing principle in four lines.
+- `docs/diagrams/dispatch-pipeline.svg`: the fail-closed dispatch pipeline (authorization record,
+  validation, spawn, text-only agent, contract check, wrapper write) with the abort path and the
+  regression guard.
+- Cross-linked from the README and from section 7 of the case study.
+
 ### Changed
 
 - README (EN/DE): removed the overclaim that the controls make the failure mode "impossible".

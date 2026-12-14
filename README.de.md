@@ -44,6 +44,9 @@ Zustimmung liest.
 
 Volltexte: [Deutsch](docs/case-study.de.md) - **[English](docs/case-study.md)**
 
+Begleitseite: **[Die Härtungs-Änderungen](docs/hardening-changes.de.md)** - jede Änderung als Reaktion
+auf den Vorfall, was sie verhindert und warum sie wirkt (plus was noch offen ist).
+
 ## Architektur auf einen Blick
 
 ![Architektur](docs/diagrams/architecture.svg)
