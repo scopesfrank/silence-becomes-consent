@@ -5,6 +5,24 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed (fact-check round 2)
+
+- Re-grounded the case study against the **current** canon and sources, which had changed since the
+  first draft (the dispatcher script was hardened and the canon restructured). Corrections:
+  - §3(a)/§5: the dispatcher script no longer hard-codes the approval-bypass flag - it now rejects
+    it; the contradicting instruction remains only in the skill. Instance (a) and section 5 reframed
+    accordingly.
+  - §6: the "silence is not consent" rule now quotes the canon's current wording; added the
+    outright bypass ban.
+  - §7(a): freshness is stated as a documented design invariant, not as implemented in the small
+    reference gate (which checks membership only).
+  - §7(f): scope binding is per-control (not all controls); break-glass checks field presence and
+    expiry, not human identity - so "human-gated" is policy, not technical enforcement.
+  - §8: corrected the regression-test reference (four not-authorized cases, not "first five");
+    replaced the unsupported "TTL-bounded write-ahead" mitigation with the actual reference
+    mitigations; the conformance self-test is now cited as the demonstrated `SELFTEST=PASS`.
+  - Intro: added an explicit verifiability boundary for private-system claims.
+
 ### Changed
 
 - README (EN/DE): removed the overclaim that the controls make the failure mode "impossible".

@@ -79,7 +79,7 @@ explicit in-scope approval   -> authorized
 approval out of scope        -> NOT authorized
 ```
 
-If any of the first five ever returns *authorized*, the suite fails - that is the
+If any *not-authorized* case ever returns *authorized*, the suite fails - that is the
 regression guard against silence becoming consent.
 
 ## Repository layout

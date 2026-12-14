@@ -7,6 +7,8 @@ regression tests built in response - with every identifying detail removed.
 What this is:
 
 - An anonymized reconstruction of a failure mode ("silence treated as consent") and its remediation.
+  Claims about the private system that have no artifact in this repository are reported as observed
+  behaviour, not as something reproducible from the repository alone.
 - A set of illustrative, dependency-free examples (`examples/`) that model both the buggy and the
   fail-closed default so the contrast is executable, not rhetorical.
 - A documentation piece: the mechanisms are described as they behaved, and the unresolved parts are

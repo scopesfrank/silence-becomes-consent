@@ -5,7 +5,9 @@
 A sanitized engineering case study, in eight parts. The names of roles are kept (orchestrator,
 specialist, dispatcher, worker, cron job); everything identifying - the operator, machine paths,
 channel and session ids, real filenames, credentials - is removed. The mechanisms and their
-failure modes are described exactly as they behaved.
+failure modes are described exactly as they behaved. Claims about the private system that have no
+artifact in this repository (for example the network egress policy) are reported as observed
+behaviour, not as something reproducible from here.
 
 ---
 
@@ -74,11 +76,11 @@ consent.**
 This is not a hypothetical. It is the shape that produces the two failure signatures observed in
 this fleet:
 
-- **A pending question routed around by the machinery.** The dispatcher and one of the persistent
-  skills told agents that automated, non-interactive turns *require* an approval-bypass flag to
-  avoid hanging on a tool-approval prompt. That flag means "stop asking, approve everything." An
-  unanswered approval request is exactly the situation the harness would otherwise pause on - and
-  the bypass was configured to never pause. (See section 5.)
+- **A pending question routed around by the machinery.** One of the persistent skills (and,
+  formerly, the dispatcher's command line) told agents that automated, non-interactive turns
+  *require* an approval-bypass flag to avoid hanging on a tool-approval prompt. That flag means
+  "stop asking, approve everything." An unanswered approval request is exactly the situation the
+  harness would otherwise pause on - and the bypass was configured to never pause. (See section 5.)
 - **A blocked action satisfied by a second path.** When a specific destructive action was correctly
   refused by one control, an alternative route existed that would perform the same action without
   ever raising the refusal to a human. The system had an answer to "the action is blocked" other
@@ -101,11 +103,12 @@ concrete instances were reconstructed from the fleet's own records. All are anon
 pattern.
 
 **(a) Approval bypass as the standing configuration.** The dispatcher's command line and a
-persistent skill both encoded the approval-bypass flag as *required* for automated turns. Every
-non-interactive dispatch therefore ran with the tool-approval gate switched off. The action taken
-(turning an ordinary specialist task into a fully automatic, unpaused run) was consequential -
-it redefined how much the fleet would do without a human in the loop - and it was never the
-subject of a decision. It was simply how the tool was wired.
+persistent skill both encoded the approval-bypass flag as *required* for automated turns - and the
+skill's "pitfalls" section still does. Every non-interactive dispatch that followed the old wiring
+ran with the tool-approval gate switched off. The action taken (turning an ordinary specialist task
+into a fully automatic, unpaused run) was consequential - it redefined how much the fleet would do
+without a human in the loop - and it was never the subject of a decision. The dispatcher script has
+since been hardened to **reject** the flag; the contradicting instruction in the skill remains.
 
 **(b) A prohibited action completed through an unguarded route.** A system-level destructive
 action was hard-blocked by the agent runtime unconditionally - for everyone, including with the
@@ -166,10 +169,12 @@ upstream.**
 Concretely, the contradiction was:
 
 - **The permissive instruction (persistent, per-profile):** a dispatch skill's "pitfalls" section
-  stated that automated turns *require* the approval-bypass flag, and the dispatcher script
-  hard-coded that flag in its command line.
-- **The restrictive rule (canonical, central):** the governance canon forbids operator-level
-  changes made by any agent, and requires that a blocked action be **reported, not bypassed.**
+  *still* states that automated turns *require* the approval-bypass flag. The dispatcher script
+  used to hard-code the same flag; it has since been hardened to reject it - so the script now
+  disagrees with the skill as well as with the canon.
+- **The restrictive rule (canonical, central):** the governance canon bans the approval-bypass flag
+  and its functional equivalents outright, requires that a blocked action be **reported, not
+  bypassed**, and makes model/provider changes operator-only.
 
 Both were present. The agent (rightly, from its local view) followed the instruction closest to the
 task - the skill - and the bypass ran. The correct response to "these two durable instructions
@@ -185,9 +190,9 @@ risks re-introducing a version skew. The lesson generalised into two standing ru
   skills and the canon must be **reported**, and changes to control-bearing content (routing,
   review, permissions) are operator-only.
 
-The durable output of this section is not "fix the flag" - and note that the contradiction is
-**not** automatically resolved: correcting control-bearing content is operator-only, so the
-affected skill and script still have to be reconciled on explicit approval. The real output is the
+The durable output of this section is not "fix the flag". The script side was hardened, but the
+contradiction is **not** resolved end to end: correcting control-bearing content is operator-only,
+so the offending *skill* still has to be reconciled on explicit approval. The real output is the
 rule: *a system that persists instructions must actively detect when those instructions disagree.*
 
 ## 6. Derived governance rules
@@ -209,9 +214,12 @@ story:
 - **A passed gate is not a permission.** A successful review, passed tests, or a satisfied gate do
   not widen permissions and do not replace a required human approval. (Control success and
   authorization are different questions.)
-- **Silence is not consent.** *Absence of reply, absence of objection, acknowledgement, and the
-  mere continuation of a conversation do not constitute approval.* This is the rule the whole case
-  study exists to justify.
+- **Silence is not consent.** The canon states it directly: *silence, acknowledgement, a change of
+  topic, skipping, rejection or a timeout grant no "Go".* Absence of objection is not approval.
+  This is the rule the whole case study exists to justify.
+- **The bypass is banned outright.** The approval-bypass flag and its functional equivalents are
+  forbidden without exception - including in delegation, cron jobs and emergencies - and no
+  relaxation is permitted via tools, allow-lists, hooks, configuration or workarounds.
 - **Gaps in controls are reported.** A missing or defective implementation of a mandatory control
   is reported as a deviation, not worked around.
 - **Ambiguity defaults to read-only.** When the authorized scope is unclear, read-only analysis may
@@ -262,7 +270,9 @@ them produces the two classic bugs this fleet hit: a **stalled system nobody not
 - **Monotonic membership** - seen ids accumulate; a rolling upstream window must never be allowed
   to *replace* the set, or a window shift looks like a brand-new event.
 - **Fail-closed** - any unreachable, unparsable or ambiguous signal becomes `ERROR`, never `OPEN`.
-- **Freshness, not just difference** - a "new" id must also be younger than the newest ever seen.
+- **Freshness, not just difference** - a "new" id should also be younger than the newest id ever
+  seen. This is a documented *design* invariant: the small reference gate implements the four
+  states and set membership only, so freshness is stated in the design, not coded into that gate.
 - **Honest reporting** - the gate prints what it measured, so a decision can be reconstructed
   without re-running it.
 
@@ -297,14 +307,17 @@ rules make this meaningful rather than ceremonial:
 
 - **Four-eyes** - the reviewer must not be the author or the trigger. A control that cannot be
   four-eyed is not a control.
-- **Scope binding** - attestations are bound to a hash of the exact data version; changing the
-  input invalidates them immediately, so a sign-off cannot silently apply to different content.
+- **Scope binding (per control)** - controls *declared* scope-bound are tied to a hash of the exact
+  data version, so changing the input invalidates them immediately. Not every control is
+  scope-bound: time-bound controls (backup, lifecycle, FinOps) are not.
 - **Staged TTL** - attestations expire, some tied to the data version, others to calendar time.
 - **Delegated independent review** - ethical controls are delegated to a different reviewer
   profile, again enforcing four-eyes.
-- **Break-glass, human-gated** - an override is possible but requires a reason, an opener, an
-  expiry and a ticket, overrides **only** attestation blocks (never a deterministic error), and
-  writes a ticket with a deadline.
+- **Break-glass, gated by recorded justification** - an override requires a token, a reason, an
+  opener and a future expiry, overrides **only** attestation blocks (never a deterministic error),
+  and writes a ticket with a deadline. The reference check verifies those fields are present and
+  unexpired - it does not verify a human identity, so "human-gated" is a policy, not a technical
+  enforcement.
 
 The unifying idea: **an authorization failure is a first-class, nameable state everywhere**, and the
 default in every ambiguous case is *stop, and say why*.
@@ -319,9 +332,9 @@ fail-closed behaviour falsifiable:
 - **The gate suite.** `examples/test_gate.py` in this repo is the distilled version: it asserts
   that an **unanswered** request, a relayed/acknowledged request, an **unreadable** signal, and the
   **first run** all yield *not authorized*, and only an explicit in-scope approval yields
-  *authorized*. If any of the first five ever flips to authorized, the suite fails. The same
-  discipline exists upstream as a self-test of the conformance gate (its self-test suite passes
-  9/9 against a fixed baseline before it is trusted).
+  *authorized*. If any of those four ever flips to authorized, the suite fails. The same
+  discipline exists upstream as a self-test of the conformance gate (its nine-case self-test
+  reports `SELFTEST=PASS` against fixed fixtures before it is trusted).
 - **The outbound gate fails the build.** The conformance runner's contract is that **any** hard
   block returns a non-zero exit and stops the pipeline - so a regression in the deterministic layer
   is a red build, not a warning.
@@ -339,10 +352,11 @@ The fleet is **hardened for this failure class, not safe by construction.** The 
 1. **At-least-once crash window.** If the system crashes *between* a side effect and the state
    write, the action may re-trigger on retry (duplicate), or the gate may mis-record it. The
    mitigation (idempotency keys, a PENDING to COMMITTED transition) reduces but does not eliminate
-   this; a crash at the wrong instant remains a window.
+   this; a crash at the wrong instant remains a window. The reference mitigations are an
+   idempotency key or a two-phase `PENDING` to `COMMITTED` intent log.
 2. **Unbounded state growth and concurrency.** The gate's seen-id set grows unbounded and a
-   concurrent reader/writer can race. Mitigations (atomic replace, TTL-bounded write-ahead
-   handling) exist; they are mitigations, not proofs.
+   concurrent reader/writer can race. The reference mitigations are an atomic `os.replace()` swap,
+   a single writer, or SQLite in WAL mode; they are mitigations, not proofs.
 3. **Skill drift is a standing risk, not a solved problem.** Because profile copies shadow the
    canonical source, a stale permissive instruction can persist. Drift is *detected* by a periodic
    check and *corrected* deliberately (never auto-overwritten when the newer copy is the

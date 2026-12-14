@@ -82,8 +82,8 @@ ausdrueckliche Freigabe im Umfang   -> autorisiert
 Freigabe ausserhalb des Umfangs     -> NICHT autorisiert
 ```
 
-Fällt einer der ersten fünf je auf *autorisiert* zurück, schlägt die Suite fehl - das ist der
-Regressionsschutz gegen "Schweigen wird Zustimmung".
+Fällt einer der *nicht-autorisiert*-Fälle je auf *autorisiert* zurück, schlägt die Suite fehl - das
+ist der Regressionsschutz gegen "Schweigen wird Zustimmung".
 
 ## Repository-Aufbau
 

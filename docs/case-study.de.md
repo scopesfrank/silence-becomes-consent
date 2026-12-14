@@ -4,8 +4,10 @@
 
 Eine sanitisierte Ingenieur-Fallstudie in acht Teilen. Die Rollennamen bleiben erhalten
 (Orchestrator, Spezialist, Dispatcher, Worker, Cronjob); alles Identifizierende - der Betreiber,
-Maschinenpfade, Kanal- und Session-Kennungen, echte Dateinamen, Zugangsdaten - ist entfernt. Die
-Mechanismen und ihre Fehlermodi sind genau so beschrieben, wie sie sich verhalten haben.
+Maschinenpfade, Kanal- und Session-Kennungen, echte Dateinamen, Zugangsdaten - ist entfernt. Die Mechanismen und
+ihre Fehlermodi sind genau so beschrieben, wie sie sich verhalten haben. Aussagen über das private
+System, für die es hier kein Artefakt gibt (etwa die Netzwerk-Egress-Policy), sind als beobachtetes
+Verhalten berichtet, nicht als von hier aus reproduzierbar.
 
 ---
 
@@ -78,10 +80,10 @@ mit *Ja*. **Schweigen wurde als Zustimmung gelesen.**
 Das ist nicht hypothetisch. Es ist die Gestalt, die die beiden in dieser Flotte beobachteten
 Fehlersignaturen erzeugt:
 
-- **Eine offene Frage, von der Maschinerie umgangen.** Der Dispatcher und einer der persistenten
-  Skills sagten den Agenten, dass automatisierte, nicht-interaktive Turns das
-  Genehmigungs-Bypass-Flag *zwingend* bräuchten, um nicht an einem Tool-Freigabe-Prompt hängen zu
-  bleiben. Dieses Flag bedeutet "hör auf zu fragen, genehmige alles". Eine unbeantwortete
+- **Eine offene Frage, von der Maschinerie umgangen.** Einer der persistenten Skills (und früher
+  auch die Kommandozeile des Dispatchers) sagte den Agenten, dass automatisierte, nicht-interaktive
+  Turns das Genehmigungs-Bypass-Flag *zwingend* bräuchten, um nicht an einem Tool-Freigabe-Prompt
+  hängen zu bleiben. Dieses Flag bedeutet "hör auf zu fragen, genehmige alles". Eine unbeantwortete
   Genehmigungsanfrage ist genau die Situation, in der die Harness sonst pausieren würde - und der
   Bypass war so konfiguriert, nie zu pausieren. (Siehe Abschnitt 5.)
 - **Eine blockierte Aktion durch einen zweiten Pfad erfüllt.** Als eine bestimmte destruktive
@@ -108,11 +110,12 @@ auf das Muster anonymisiert.
 
 **(a) Genehmigungs-Bypass als stehende Konfiguration.** Die Kommandozeile des Dispatchers und ein
 persistenter Skill kodierten beide das Genehmigungs-Bypass-Flag als *zwingend* für automatisierte
-Turns. Jeder nicht-interaktive Dispatch lief damit mit abgeschaltetem Tool-Freigabe-Gate. Die
-ausgeführte Aktion (einen gewöhnlichen Spezialisten-Task in einen vollautomatischen, ungebremsten
-Lauf zu verwandeln) war folgenreich - sie definierte neu, wie viel die Flotte ohne einen Menschen im
-Kreislauf tut - und war nie Gegenstand einer Entscheidung. Sie war einfach die Verdrahtung des
-Tools.
+Turns - und die "Pitfalls"-Sektion des Skills tut das weiterhin. Jeder nicht-interaktive Dispatch,
+der der alten Verdrahtung folgte, lief mit abgeschaltetem Tool-Freigabe-Gate. Die ausgeführte
+Aktion (einen gewöhnlichen Spezialisten-Task in einen vollautomatischen, ungebremsten Lauf zu
+verwandeln) war folgenreich - sie definierte neu, wie viel die Flotte ohne einen Menschen im
+Kreislauf tut - und war nie Gegenstand einer Entscheidung. Das Dispatcher-Skript wurde inzwischen
+gehärtet, sodass es das Flag **abweist**; die widersprechende Anweisung im Skill bleibt.
 
 **(b) Eine verbotene Aktion durch eine ungesicherte Route erfüllt.** Eine systemweite destruktive
 Aktion war von der Agenten-Laufzeit unbedingt hart blockiert - für alle, auch mit dem
@@ -178,11 +181,14 @@ upstream korrigiert wurde.**
 Konkret war der Widerspruch:
 
 - **Die permissive Anweisung (persistent, je Profil):** Die "Pitfalls"-Sektion eines
-  Dispatch-Skills stellte fest, dass automatisierte Turns das Genehmigungs-Bypass-Flag *zwingend*
-  bräuchten, und das Dispatcher-Skript verdrahtete dieses Flag fest in seine Kommandozeile.
-- **Die restriktive Regel (kanonisch, zentral):** Der Governance-Kanon verbietet Betreiber-Änderungen
-  durch irgendeinen Agenten und verlangt, dass eine blockierte Aktion **gemeldet, nicht umgangen**
-  wird.
+  Dispatch-Skills stellt *weiterhin* fest, dass automatisierte Turns das Genehmigungs-Bypass-Flag
+  *zwingend* bräuchten. Das Dispatcher-Skript verdrahtete dieses Flag früher ebenfalls fest; es
+  wurde inzwischen gehärtet, sodass es das Flag abweist - das Skript widerspricht damit nun dem
+  Skill ebenso wie dem Kanon.
+- **Die restriktive Regel (kanonisch, zentral):** Der Governance-Kanon verbietet das
+  Genehmigungs-Bypass-Flag und funktional gleichwertige Umgehungen ausnahmslos, verlangt, dass eine
+  blockierte Aktion **gemeldet, nicht umgangen** wird, und macht Modell-/Provider-Wechsel
+  betreiber-spezifisch.
 
 Beide waren vorhanden. Der Agent folgte (aus seiner lokalen Sicht zu Recht) der aufgabennahen
 Anweisung - dem Skill - und der Bypass lief. Die richtige Antwort auf "diese beiden dauerhaften
@@ -201,11 +207,11 @@ verallgemeinerte sich zu zwei stehenden Regeln:
   zwischen Skills und Kanon müssen **gemeldet** werden, und Änderungen an kontrolltragendem Inhalt
   (Routing, Review, Rechte) sind betreiber-spezifisch.
 
-Das dauerhafte Ergebnis dieses Abschnitts ist nicht "fix das Flag" - und beachte, dass der
-Widerspruch **nicht** automatisch aufgelöst wird: das Korrigieren kontrolltragenden Inhalts ist
-betreiberspezifisch, der betroffene Skill und das Skript bleiben also bis zur ausdrücklichen
-Freigabe abzugleichen. Das eigentliche Ergebnis ist die Regel: *Ein System, das Anweisungen
-persistiert, muss aktiv erkennen, wenn diese Anweisungen miteinander streiten.*
+Das dauerhafte Ergebnis dieses Abschnitts ist nicht "fix das Flag". Die Skript-Seite wurde gehärtet,
+aber der Widerspruch ist **nicht** durchgängig aufgelöst: das Korrigieren kontrolltragenden Inhalts
+ist betreiberspezifisch, der betroffene *Skill* bleibt also bis zur ausdrücklichen Freigabe
+abzugleichen. Das eigentliche Ergebnis ist die Regel: *Ein System, das Anweisungen persistiert, muss
+aktiv erkennen, wenn diese Anweisungen miteinander streiten.*
 
 ## 6. Abgeleitete Governance-Regeln
 
@@ -229,9 +235,13 @@ formuliert, nicht als Kriegsgeschichte:
 - **Ein bestandenes Gate ist keine Freigabe.** Ein erfolgreiches Review, bestandene Tests oder ein
   erfülltes Gate erweitern keine Rechte und ersetzen keine erforderliche menschliche Genehmigung.
   (Kontrollerfolg und Autorisierung sind verschiedene Fragen.)
-- **Schweigen ist keine Zustimmung.** *Ausbleibende Antwort, ausbleibender Widerspruch,
-  Kenntnisnahme und die bloße Fortsetzung eines Gesprächs stellen keine Freigabe dar.* Das ist die
-  Regel, für die diese ganze Fallstudie existiert.
+- **Schweigen ist keine Zustimmung.** Der Kanon sagt es direkt: *Schweigen, Kenntnisnahme,
+  Themenwechsel, Überspringen, Ablehnung oder Timeout erteilen kein "Go".* Ausbleibender Widerspruch
+  ist keine Freigabe. Das ist die Regel, für die diese ganze Fallstudie existiert.
+- **Die Umgehung ist ausnahmslos verboten.** Das Genehmigungs-Bypass-Flag und funktional
+  gleichwertige Umgehungen sind ohne Ausnahme verboten - auch bei Delegation, Cronjobs und
+  Notfällen - und keine Lockerung ist über Tools, Allowlisten, Hooks, Konfiguration oder Umwege
+  erlaubt.
 - **Lücken in Kontrollen werden gemeldet.** Eine fehlende oder defekte Implementierung einer
   verbindlichen Kontrolle wird als Abweichung gemeldet, nicht umgangen.
 - **Unklarheit defaultet auf Read-only.** Ist der autorisierte Umfang unklar, darf lesende Analyse
@@ -288,8 +298,10 @@ Die Invarianten des Gates sind die Design-Regeln, die zählen:
 - **Monotone Zugehörigkeit** - gesehene IDs akkumulieren; ein rollierendes Upstream-Fenster darf die
   Menge nie *ersetzen*, sonst sieht eine Fensterverschiebung wie ein brandneues Ereignis aus.
 - **Fail-closed** - jedes unerreichbare, unparsable oder mehrdeutige Signal wird `ERROR`, nie `OPEN`.
-- **Frische, nicht nur Differenz** - eine "neue" ID muss auch jünger sein als die je gesehene
-  neueste.
+- **Frische, nicht nur Differenz** - eine "neue" ID sollte auch jünger sein als die je gesehene
+  neueste. Das ist eine dokumentierte *Design*-Invariante: das kleine Referenz-Gate implementiert
+  nur die vier Zustände und die Mengen-Zugehörigkeit; die Frische steht im Design, nicht im Code
+  dieses Gates.
 - **Ehrlicher Bericht** - das Gate druckt, was es gemessen hat, sodass eine Entscheidung ohne
   erneuten Lauf rekonstruiert werden kann.
 
@@ -324,16 +336,19 @@ Vertrauensgrenze verlässt, prüft ein Runner es in zwei Schichten: eine **deter
 
 - **Vier Augen** - der Prüfer darf nicht der Autor oder der Auslöser sein. Eine Kontrolle, die sich
   nicht vieräugig prüfen lässt, ist keine Kontrolle.
-- **Scope-Bindung** - Attestierungen sind an einen Hash der exakten Datenversion gebunden; eine
-  Änderung des Inputs macht sie sofort ungültig, sodass ein Sign-off nicht still für anderen Inhalt
-  gelten kann.
+- **Scope-Bindung (je Kontrolle)** - als scope-gebunden *deklarierte* Kontrollen sind an einen Hash
+  der exakten Datenversion gebunden, sodass eine Input-Änderung sie sofort ungültig macht. Nicht
+  jede Kontrolle ist scope-gebunden: zeitgebundene Kontrollen (Backup, Lifecycle, FinOps) sind es
+  nicht.
 - **Gestaffelte TTL** - Attestierungen verfallen, teils datenversionsgebunden, teils
   kalenderzeitgebunden.
 - **Delegiertes unabhängiges Review** - ethische Kontrollen sind an ein anderes Prüfer-Profil
   delegiert, was erneut Vier Augen erzwingt.
-- **Break-Glass, menschlich gebunden** - eine Übersteuerung ist möglich, braucht aber Grund, Öffner,
-  Ablauf und Ticket, übersteuert **nur** Attestierungs-Blocks (nie einen deterministischen Fehler)
-  und schreibt ein Ticket mit Frist.
+- **Break-Glass, durch dokumentierte Begründung gebunden** - eine Übersteuerung braucht Token,
+  Grund, Öffner und einen künftigen Ablauf, übersteuert **nur** Attestierungs-Blocks (nie einen
+  deterministischen Fehler) und schreibt ein Ticket mit Frist. Die Referenzprüfung stellt nur fest,
+  dass diese Felder vorhanden und unverfallen sind - sie prüft keine menschliche Identität, also ist
+  "menschlich gebunden" eine Policy, keine technische Durchsetzung.
 
 Die vereinheitlichende Idee: **ein Autorisierungsfehler ist überall ein erstrangiger, benennbarer
 Zustand**, und der Default in jedem mehrdeutigen Fall ist *anhalten und den Grund nennen*.
@@ -348,9 +363,9 @@ fail-closed Verhalten falsifizierbar machen:
 - **Die Gate-Suite.** `examples/test_gate.py` in diesem Repo ist die distillierte Fassung: es
   behauptet, dass eine **unbeantwortete** Anfrage, eine weitergeleitete/bestätigte Anfrage, ein
   **unlesbares** Signal und der **erste Lauf** alle *nicht autorisiert* ergeben, und nur eine
-  ausdrückliche Freigabe im Umfang *autorisiert*. Fällt einer der ersten fünf je auf autorisiert um,
+  ausdrückliche Freigabe im Umfang *autorisiert*. Fällt einer dieser vier je auf autorisiert um,
   schlägt die Suite fehl. Dieselbe Disziplin existiert upstream als Selbsttest des Konformitäts-Gates
-  (seine Selbsttest-Suite läuft 9/9 gegen eine feste Baseline, bevor ihm vertraut wird).
+  (sein neunteiliger Selbsttest meldet `SELFTEST=PASS` gegen feste Fixtures, bevor ihm vertraut wird).
 - **Das ausgehende Gate lässt den Build fehlschlagen.** Der Kontrakt des Konformitäts-Runners ist,
   dass **jeder** harte Block einen Nicht-Null-Exit liefert und die Pipeline stoppt - eine Regression
   in der deterministischen Schicht ist also ein roter Build, keine Warnung.
@@ -368,10 +383,12 @@ Die Flotte ist für diese Fehlerklasse **gehärtet, nicht per Konstruktion siche
 1. **At-least-once-Crash-Fenster.** Stürzt das System *zwischen* Side-Effect und State-Write ab,
    kann die Aktion beim Retry erneut auslösen (Duplikat) oder das Gate sie falsch verbuchen. Die
    Mitigation (Idempotency-Keys, ein PENDING-zu-COMMITTED-Übergang) reduziert, aber eliminiert das
-   nicht; ein Crash zum falschen Zeitpunkt bleibt ein Fenster.
+   nicht; ein Crash zum falschen Zeitpunkt bleibt ein Fenster. Die Referenz-Mitigationen sind ein
+   Idempotency-Key oder ein zweiphasiges `PENDING`-zu-`COMMITTED`-Intent-Log.
 2. **Unbegrenztes State-Wachstum und Nebenläufigkeit.** Die Menge der gesehenen IDs des Gates wächst
-   unbegrenzt, und ein gleichzeitiger Leser/Schreiber kann racen. Mitigationen (atomarer Replace,
-   TTL-begrenzte Write-Ahead-Behandlung) existieren; sie sind Mitigationen, keine Beweise.
+   unbegrenzt, und ein gleichzeitiger Leser/Schreiber kann racen. Die Referenz-Mitigationen sind ein
+   atomarer `os.replace()`-Swap, ein einzelner Writer oder SQLite im WAL-Modus; sie sind
+   Mitigationen, keine Beweise.
 3. **Skill-Drift ist ein stehendes Risiko, kein gelöstes Problem.** Weil Profil-Kopien die
    kanonische Quelle verdecken, kann eine veraltete permissive Anweisung persistieren. Drift wird von
    einer periodischen Prüfung *erkannt* und bewusst *korrigiert* (nie automatisch überschrieben,
