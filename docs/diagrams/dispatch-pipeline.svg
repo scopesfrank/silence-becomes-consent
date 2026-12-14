@@ -31,7 +31,7 @@
 
     <rect x="510" y="40" width="140" height="92" rx="10" fill="#334155" stroke="#475569"/>
     <text x="580" y="78" dominant-baseline="middle" font-weight="700">4  Agent</text>
-    <text x="580" y="98" dominant-baseline="middle">returns TEXT only</text>
+    <text x="580" y="98" dominant-baseline="middle">returns TEXT</text>
 
     <rect x="675" y="40" width="140" height="92" rx="10" fill="#0f766e" stroke="#14b8a6"/>
     <text x="745" y="66" dominant-baseline="middle" font-weight="700">5  Contract</text>
