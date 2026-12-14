@@ -84,7 +84,8 @@ The restriction happened in steps; the steps themselves are the subject of the c
   and the root before anything is written;
 - the shared state was write-scoped, and one role was made read-only by a hook;
 - further restriction reported by the operator, such as an egress allow-list - listed because it
-  belongs to the sequence, marked as *reported* rather than demonstrated (see section 8);
+  belongs to the sequence, marked as *reported* rather than demonstrated (see section 8). It is
+  deliberately not drawn in the diagram above, which shows the six evidenced steps only;
 - model and provider changes were made operator-only.
 
 Two consequences of that premise are worth stating plainly:

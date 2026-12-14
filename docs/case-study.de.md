@@ -89,7 +89,8 @@ Die Abschottung geschah in Schritten; die Schritte selbst sind das Thema der Beg
   und Wurzel prüft, bevor etwas geschrieben wird;
 - der geteilte Zustand wurde write-scoped, und eine Rolle per Hook read-only gestellt;
 - weitere Abschottung nach Angabe des Betreibers, etwa eine Egress-Allowlist - aufgeführt, weil sie
-  zur Abfolge gehört, gekennzeichnet als *berichtet* statt belegt (siehe Abschnitt 8);
+  zur Abfolge gehört, gekennzeichnet als *berichtet* statt belegt (siehe Abschnitt 8). Im Diagramm
+  oben ist sie bewusst nicht gezeichnet; es zeigt nur die sechs belegten Stufen;
 - Modell- und Provider-Wechsel wurden betreiber-spezifisch.
 
 Zwei Konsequenzen dieser Prämisse sind es wert, klar benannt zu werden:
