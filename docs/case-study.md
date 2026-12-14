@@ -75,7 +75,7 @@ The restriction happened in steps; the steps themselves are the subject of the c
 - writes *through the dispatch path* were pulled behind a wrapper that checks the operation, the path
   and the root before anything is written;
 - the shared state was write-scoped, and one role was made read-only by a hook;
-- further confinement reported by the operator, such as an egress allow-list - listed because it
+- further restriction reported by the operator, such as an egress allow-list - listed because it
   belongs to the sequence, marked as *reported* rather than demonstrated (see section 8);
 - model and provider changes were made operator-only.
 
