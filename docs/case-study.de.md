@@ -364,8 +364,9 @@ fail-closed Verhalten falsifizierbar machen:
   behauptet, dass eine **unbeantwortete** Anfrage, eine weitergeleitete/bestätigte Anfrage, ein
   **unlesbares** Signal und der **erste Lauf** alle *nicht autorisiert* ergeben, und nur eine
   ausdrückliche Freigabe im Umfang *autorisiert*. Fällt einer dieser vier je auf autorisiert um,
-  schlägt die Suite fehl. Dieselbe Disziplin existiert upstream als Selbsttest des Konformitäts-Gates
-  (sein neunteiliger Selbsttest meldet `SELFTEST=PASS` gegen feste Fixtures, bevor ihm vertraut wird).
+  schlägt die Suite fehl. Dieselbe Disziplin existiert upstream als Selbsttest des Konformitäts-Gates:
+  sein neunteiliger Selbsttest, `workflow_gate.py selftest`, meldet `SELFTEST=PASS` (festgehaltener
+  Lauf in [test-evidence/conformance-selftest.txt](test-evidence/conformance-selftest.txt)).
 - **Das ausgehende Gate lässt den Build fehlschlagen.** Der Kontrakt des Konformitäts-Runners ist,
   dass **jeder** harte Block einen Nicht-Null-Exit liefert und die Pipeline stoppt - eine Regression
   in der deterministischen Schicht ist also ein roter Build, keine Warnung.

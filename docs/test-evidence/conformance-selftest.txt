@@ -1,0 +1,33 @@
+# Conformance gate self-test - captured output
+
+Supporting evidence for section 8 of the case study. This is the captured output of the
+conformance gate's own self-test, which is part of the governance framework (a separate,
+sanitized private repository - not this one). It is reproduced here verbatim so the claim in
+section 8 is backed by an actual run rather than an assertion.
+
+Command:
+
+```
+python workflow_gate.py selftest
+```
+
+Captured output (2026-12-13):
+
+```
+1 clean: PASS (expect PASS)
+2 messy: BLOCK dup=OPEN stale=OPEN range=OPEN (expect BLOCK)
+3 four-eyes: OPEN (expect OPEN)
+4 delegate: OPEN (expect OPEN)
+5 scope-change: OPEN (expect OPEN)
+6 expired: OPEN (expect OPEN)
+7 break-glass: OVERRIDE (expect OVERRIDE)
+8 break-glass-vs-data: BLOCK (expect BLOCK)
+9 yaml-parse: OK (expect OK)
+SELFTEST=PASS
+```
+
+Notes:
+
+- Cases 7 and 8 are the break-glass path: an override is accepted for an attestation block (7)
+  and refused when it would override a deterministic data error (8) - the design rule in section 7.
+- The output contains no identifiers, data or credentials.

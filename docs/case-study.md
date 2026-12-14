@@ -333,8 +333,9 @@ fail-closed behaviour falsifiable:
   that an **unanswered** request, a relayed/acknowledged request, an **unreadable** signal, and the
   **first run** all yield *not authorized*, and only an explicit in-scope approval yields
   *authorized*. If any of those four ever flips to authorized, the suite fails. The same
-  discipline exists upstream as a self-test of the conformance gate (its nine-case self-test
-  reports `SELFTEST=PASS` against fixed fixtures before it is trusted).
+  discipline exists upstream as a self-test of the conformance gate: its nine-case self-test,
+  `workflow_gate.py selftest`, prints `SELFTEST=PASS` (captured run in
+  [test-evidence/conformance-selftest.txt](test-evidence/conformance-selftest.txt)).
 - **The outbound gate fails the build.** The conformance runner's contract is that **any** hard
   block returns a non-zero exit and stops the pipeline - so a regression in the deterministic layer
   is a red build, not a warning.
