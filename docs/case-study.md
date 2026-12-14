@@ -292,7 +292,7 @@ by convention.
 destructive operations are refused by the runtime unconditionally - even with the approval-bypass
 flag and even with an explicit "Go". This is the control that makes "a blocked action" a real,
 non-negotiable state rather than a soft prompt. (Its own residue - a second path around it - is
-analysed in section 8.)
+documented in section 3 and listed as a limit in section 8.)
 
 **(e) Egress allow-listing (fixes R2, R3).** Network egress goes through a proxy that only permits
 HTTPS to an explicit allow-list; plain HTTP is refused and unknown hosts return an error. An agent
@@ -373,6 +373,10 @@ The fleet is **hardened for this failure class, not safe by construction.** The 
 6. **The transparency item with no clean technical fix** stays open and labelled: making an
    AI-generated artifact's provenance *perceivable at the point of use* cannot be delivered by a
    platform flag or embedded metadata alone; it remains an open point, tracked, not claimed solved.
+7. **A block is only as strong as its coverage.** A hard block on one path says nothing about a
+   second, unguarded path to the same effect (section 3(b)). Controls must be evaluated per
+   *effect*, not per tool: blocking the tool the agent reached for first is not the same as
+   preventing the effect.
 
 The closing lesson, in one line: **an autonomous system is safe to the extent that an absent,
 ambiguous or unreadable signal reliably stops it - and the two things it must never confuse with

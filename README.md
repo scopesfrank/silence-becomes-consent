@@ -13,8 +13,10 @@ signal is absent, ambiguous or unreadable, and to state honestly what remains op
 > no operator or channel identifiers. This is a reconstruction of a real failure class in an
 > agent fleet, with all identifying detail removed. See [DISCLAIMER.md](DISCLAIMER.md).
 
-This is a **docs-first** case study. Every mechanism described here is paired with either a
-runnable, dependency-free example or an explicit statement of what remains unsolved. Nothing here is asserted without a basis.
+This is a **docs-first** case study. The gate mechanics are demonstrated by a runnable,
+dependency-free example; controls that live in the private system (hooks, write-scopes, the runtime
+blocklist, the egress allow-list) are described as observed behaviour, not reproduced here. Nothing
+is asserted without a basis.
 
 ---
 
@@ -45,10 +47,10 @@ Full documents: **[English](docs/case-study.md)** - [Deutsch](docs/case-study.de
 
 The fleet is a set of long-running autonomous agent profiles (an orchestrator, several
 specialists, a non-interactive dispatcher, background kanban workers and no-agent cron jobs)
-sharing one machine, one shared long-term memory wiki and one set of persistent skills. A
-**single authorization decision point** - a fail-closed gate - sits in front of every
-consequential action: publish, deploy, send, spend, dispatch, and any change to the agents'
-own permissions or governance rules.
+sharing one machine, one shared long-term memory wiki and one set of persistent skills. The
+design places a **single authorization decision point** - a fail-closed gate - in front of every
+consequential action: publish, deploy, send, spend, dispatch, and any change to the agents' own
+permissions or governance rules. Section 3 shows the path where it was not yet in front of one.
 
 ![The consent timeline](docs/diagrams/consent-timeline.svg)
 

@@ -15,9 +15,10 @@ ehrlich zu benennen, was offen bleibt.
 > Fehlerklasse in einer Agentenflotte, bei der alle identifizierenden Details entfernt wurden.
 > Siehe [DISCLAIMER.md](DISCLAIMER.md).
 
-Dies ist eine **dokumentations-getriebene** Fallstudie. Jeder beschriebene Mechanismus ist
-entweder mit einem lauffähigen, abhängigkeitsfreien Beispiel hinterlegt oder mit einer
-ausdrücklichen Aussage darüber, was ungelöst bleibt. Nichts wird behauptet, was nicht gezeigt wird.
+Dies ist eine **dokumentations-getriebene** Fallstudie. Die Gate-Mechanik wird durch ein
+lauffähiges, abhängigkeitsfreies Beispiel gezeigt; Kontrollen, die im privaten System liegen (Hooks,
+Schreib-Scopes, die Runtime-Blockliste, die Egress-Allowlist), sind als beobachtetes Verhalten
+beschrieben, nicht hier reproduziert. Nichts wird ohne Grundlage behauptet.
 
 ---
 
@@ -50,9 +51,10 @@ Volltexte: [Deutsch](docs/case-study.de.md) - **[English](docs/case-study.md)**
 Die Flotte ist eine Menge langlaufender autonomer Agenten-Profile (ein Orchestrator, mehrere
 Spezialisten, ein nicht-interaktiver Dispatcher, Hintergrund-Kanban-Worker und No-Agent-Cronjobs),
 die sich eine Maschine, ein gemeinsames Langzeitgedächtnis-Wiki und einen Satz persistenter Skills
-teilen. Ein **einzelner Autorisierungs-Entscheidungspunkt** - ein fail-closed Gate - steht vor jeder
-folgenreichen Aktion: veröffentlichen, ausrollen, senden, ausgeben, dispatchen sowie jede Änderung
-an den eigenen Berechtigungen oder Governance-Regeln.
+teilen. Das Design setzt einen **einzelnen Autorisierungs-Entscheidungspunkt** - ein fail-closed Gate -
+vor jede folgenreiche Aktion: veröffentlichen, ausrollen, senden, ausgeben, dispatchen sowie jede
+Änderung an den eigenen Berechtigungen oder Governance-Regeln. Abschnitt 3 zeigt den Pfad, vor dem
+es noch nicht stand.
 
 ![Die Zustimmungs-Zeitachse](docs/diagrams/consent-timeline.svg)
 

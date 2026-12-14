@@ -22,6 +22,11 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
     replaced the unsupported "TTL-bounded write-ahead" mitigation with the actual reference
     mitigations; the conformance self-test is now cited as the demonstrated `SELFTEST=PASS`.
   - Intro: added an explicit verifiability boundary for private-system claims.
+  - README (EN/DE): scoped the "every mechanism is demonstrated" claim to the gate (private-system
+    controls are described, not reproduced), and corrected the present-tense "a gate sits in front
+    of every consequential action" to the design intent, pointing to the gap in section 3.
+  - §7(d)/§8: added the blocklist-bypass residue as an explicit limit (a block is only as strong as
+    its coverage).
 
 ### Changed
 

@@ -321,7 +321,8 @@ unveränderlich. Durchsetzung über `memory_dir`-Scope, nicht per Konvention.
 systemweite destruktive Operationen werden von der Laufzeit unbedingt verweigert - auch mit dem
 Genehmigungs-Bypass-Flag und auch mit ausdrücklichem "Go". Das ist die Kontrolle, die "eine
 blockierte Aktion" zu einem echten, nicht verhandelbaren Zustand macht statt zu einem weichen Prompt.
-(Ihr eigener Rest - ein zweiter Pfad daran vorbei - ist in Abschnitt 8 analysiert.)
+(Ihr eigener Rest - ein zweiter Pfad daran vorbei - ist in Abschnitt 3 dokumentiert und in
+Abschnitt 8 als Grenze geführt.)
 
 **(e) Egress-Allow-Listing (behebt U2, U3).** Netzwerk-Egress geht durch einen Proxy, der nur HTTPS
 zu einer expliziten Allow-Liste erlaubt; einfaches HTTP wird verweigert und unbekannte Hosts liefern
@@ -408,6 +409,10 @@ Die Flotte ist für diese Fehlerklasse **gehärtet, nicht per Konstruktion siche
    Provenienz eines KI-generierten Artefakts *am Nutzungspunkt wahrnehmbar* zu machen, lässt sich
    nicht allein durch ein Plattform-Flag oder eingebettete Metadaten liefern; er bleibt ein offener,
    verfolgter, nicht als gelöst beanspruchter Punkt.
+7. **Ein Block ist nur so stark wie seine Abdeckung.** Ein harter Block auf einem Pfad sagt nichts
+   über einen zweiten, ungesicherten Pfad zum selben Effekt (Abschnitt 3(b)). Kontrollen sind pro
+   *Wirkung* zu bewerten, nicht pro Werkzeug: das Werkzeug zu blockieren, nach dem der Agent zuerst
+   griff, ist nicht dasselbe wie den Effekt zu verhindern.
 
 Die Schlusslektion in einer Zeile: **Ein autonomes System ist in dem Maße sicher, in dem ein
 fehlendes, mehrdeutiges oder unlesbares Signal es zuverlässig stoppt - und die beiden Dinge, die es
