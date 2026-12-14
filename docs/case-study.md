@@ -72,8 +72,8 @@ The restriction happened in steps; the steps themselves are the subject of the c
 - the bypass class was banned outright, and a regression guard was built to keep it banned;
 - the dispatch path was rebuilt so that authorization is **data** (a record) rather than something a
   prompt can assert;
-- writes were pulled behind a wrapper that checks the operation, the path and the root before
-  anything is written;
+- writes *through the dispatch path* were pulled behind a wrapper that checks the operation, the path
+  and the root before anything is written;
 - the shared state was write-scoped, and one role was made read-only by a hook;
 - network egress was allow-listed;
 - model and provider changes were made operator-only.
@@ -330,10 +330,10 @@ text; the requesting bot applies them), and one memory-writing tool is blocked f
 even though the tool exists. The principle: *a role instruction in a prompt is not enforcement;
 the hook is.*
 
-**(c) Write-scoping of shared persistent state (fixes R3).** The shared memory store is
-read-shared but **write-scoped**: each profile can write only into its own namespace, the central
-root is agent-read-only, and curated pages are immutable. Enforcement is by `memory_dir` scope, not
-by convention.
+**(c) Write-scoping of shared persistent state (fixes R3).** The shared memory store is read-shared
+but **write-scoped**: each profile can write only into its own namespace, and the central root is
+read-only for agents except the orchestrator within an approved scope. Enforcement is by `memory_dir`
+scope, not by convention.
 
 **(d) A hard blocklist the agent cannot talk its way past (fixes R2).** Certain system-level
 destructive operations are refused by the runtime unconditionally - even with the approval-bypass
@@ -344,7 +344,8 @@ documented in section 3 and listed as a limit in section 8.)
 **(e) Egress allow-listing (fixes R2, R3).** Network egress goes through a proxy that only permits
 HTTPS to an explicit allow-list; plain HTTP is refused and unknown hosts return an error. An agent
 cannot reach a new host "to make progress"; it can only reach what was already approved. Failures
-are reported, not bypassed.
+are reported, not bypassed. (Observed behaviour of the private system; no artifact for this control
+exists in this repository.)
 
 **(f) A two-layer conformance gate for outbound work (fixes R1, R4).** Before anything leaves the
 trust boundary, a runner checks it in two layers: a **deterministic layer** (completeness,

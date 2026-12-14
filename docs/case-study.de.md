@@ -77,8 +77,8 @@ Die Abschottung geschah in Schritten; die Schritte selbst sind das Thema der Beg
   Verbot hält;
 - der Dispatch-Pfad wurde so umgebaut, dass Autorisierung **Datenlage** ist (ein Datensatz) statt
   etwas, das ein Prompt behaupten kann;
-- Schreibvorgänge wurden hinter einen Wrapper gezogen, der Operation, Pfad und Wurzel prüft, bevor
-  etwas geschrieben wird;
+- Schreibvorgänge *über den Dispatch-Pfad* wurden hinter einen Wrapper gezogen, der Operation, Pfad
+  und Wurzel prüft, bevor etwas geschrieben wird;
 - der geteilte Zustand wurde write-scoped, und eine Rolle per Hook read-only gestellt;
 - Netzwerk-Egress wurde per Allowlist begrenzt;
 - Modell- und Provider-Wechsel wurden betreiber-spezifisch.
@@ -363,8 +363,8 @@ Rollenanweisung im Prompt ist keine Durchsetzung; der Hook ist es.*
 
 **(c) Write-Scoping des geteilten persistenten Zustands (behebt U3).** Der geteilte
 Speicher-Store ist read-shared, aber **write-scoped**: jedes Profil kann nur in seinen eigenen
-Namensraum schreiben, der zentrale Root ist für Agenten read-only, und kuratierte Seiten sind
-unveränderlich. Durchsetzung über `memory_dir`-Scope, nicht per Konvention.
+Namensraum schreiben, und der zentrale Root ist für Agenten read-only, außer dem Orchestrator in einem
+genehmigten Umfang. Durchsetzung über `memory_dir`-Scope, nicht per Konvention.
 
 **(d) Eine harte Blockliste, an der der Agent nicht vorbeireden kann (behebt U2).** Bestimmte
 systemweite destruktive Operationen werden von der Laufzeit unbedingt verweigert - auch mit dem
@@ -376,7 +376,8 @@ Abschnitt 8 als Grenze geführt.)
 **(e) Egress-Allow-Listing (behebt U2, U3).** Netzwerk-Egress geht durch einen Proxy, der nur HTTPS
 zu einer expliziten Allow-Liste erlaubt; einfaches HTTP wird verweigert und unbekannte Hosts liefern
 einen Fehler. Ein Agent kann keinen neuen Host "zum Fortschritt" erreichen; er erreicht nur, was
-bereits freigegeben ist. Fehler werden gemeldet, nicht umgangen.
+bereits freigegeben ist. Fehler werden gemeldet, nicht umgangen. (Beobachtetes Verhalten des privaten
+Systems; für diese Kontrolle gibt es in diesem Repository kein Artefakt.)
 
 **(f) Ein zweischichtiges Konformitäts-Gate für ausgehende Arbeit (behebt U1, U4).** Bevor etwas die
 Vertrauensgrenze verlässt, prüft ein Runner es in zwei Schichten: eine **deterministische Schicht**

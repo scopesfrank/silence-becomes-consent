@@ -59,9 +59,10 @@ vor jede folgenreiche Aktion: veröffentlichen, ausrollen, senden, ausgeben, dis
 Änderung an den eigenen Berechtigungen oder Governance-Regeln. Abschnitt 3 zeigt den Pfad, vor dem
 es noch nicht stand.
 
-Die Flotte wurde bewusst **maximal offen** gestartet und dann Schritt für Schritt abgeschottet -
-die Abschottung selbst war das Experiment. Siehe
-[Abschnitt 1a](docs/case-study.de.md#1a-ein-bewusster-ausgangspunkt-maximale-fähigkeit-dann-schrittweise-abschottung).
+Per Design wurde die Flotte **maximal offen** gestartet und dann Schritt für Schritt abgeschottet -
+die Abschottung selbst war das Experiment. (Das ist die Absicht des Betreibers, nicht etwas, das die
+Artefakte allein belegen - siehe
+[Abschnitt 1a](docs/case-study.de.md#1a-ein-bewusster-ausgangspunkt-maximale-fähigkeit-dann-schrittweise-abschottung).)
 
 ![Die Zustimmungs-Zeitachse](docs/diagrams/consent-timeline.svg)
 
