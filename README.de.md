@@ -11,7 +11,8 @@ das System **fail-closed** zu machen, wenn das Signal fehlt, mehrdeutig oder unl
 ehrlich zu benennen, was offen bleibt.
 
 > **Status: sanitisiertes Referenzprojekt.** Kein Produktivcode, keine Live-Daten, keine
-> Zugangsdaten, keine Betreiber- oder Kanal-Kennungen. Dies ist eine Rekonstruktion einer echten
+> Zugangsdaten und keine Kennungen des untersuchten Systems oder seines Betreibers. (Die
+> Urheberschaft des Repositories ist bewusst öffentlich.) Dies ist eine Rekonstruktion einer echten
 > Fehlerklasse in einer Agentenflotte, bei der alle identifizierenden Details entfernt wurden.
 > Siehe [DISCLAIMER.md](DISCLAIMER.md).
 

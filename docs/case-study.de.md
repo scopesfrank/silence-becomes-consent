@@ -90,15 +90,16 @@ Zwei Konsequenzen dieser Prämisse sind es wert, klar benannt zu werden:
    Zustimmung" kam nicht ans Licht, weil ein gehärtetes System angegriffen wurde; sie kam ans Licht,
    weil ein offenes System beobachtet wurde. Das ist der Unterschied zwischen einer Fallstudie und
    einem Vorfallbericht.
-2. **Die verbleibenden Grenzen sind beobachtet, nicht geraten.** Weil jede Kontrolle auf eine
-   beobachtbare Ausgangslage aufgesetzt wurde, ist der Rest in Abschnitt 8 (das Crash-Fenster,
-   State-Wachstum, Skill-Drift, die Erreichbarkeitsgrenze) das, was das System *nach* der Kontrolle
-   tatsächlich tat - keine theoretische Einschränkung.
+2. **Die verbleibenden Grenzen sind aus dem Betrieb berichtet, nicht aus der Theorie.** Der Rest in
+   Abschnitt 8 ist das, was das System mit den Kontrollen an Ort und Stelle berichtet tut - keine
+   generische Einschränkung.
 
-**Ehrlicher Vorbehalt zu dieser Darstellung.** „Bewusst offen, dann schrittweise abgeschottet" ist die
-*Absicht des Betreibers*, und dieses Repository beweist die Absicht nicht aus sich selbst. Was das
-Repository zeigt, ist die Abfolge der Kontrollen und ihre Wirkungen - die Absicht ist der Kontext,
-der die Abfolge lesbar macht, keine Behauptung, die die Artefakte hier entscheiden können.
+**Ehrlicher Vorbehalt zu dieser Darstellung.** Die Prämisse - bewusst offen, dann schrittweise
+abgeschottet - und die beiden daraus gezogenen Konsequenzen sind der *Bericht des Betreibers*; dieses
+Repository beweist sie nicht aus sich selbst. Es trägt die Kontrollen und ihre Spezifikationen, aber
+keine zeitlich geordneten Lauf- oder Messnachweise. Was das Repository zeigt, ist die Abfolge der
+Kontrollen und ihre Wirkungen als Artefakte; Absicht und Beobachtungen sind Kontext, nicht etwas, das
+diese Dateien entscheiden können.
 
 ## 2. Die unbeantwortete Genehmigungsanfrage
 

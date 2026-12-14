@@ -84,15 +84,14 @@ Two consequences of that premise are worth stating plainly:
 1. **The failures in this case study were found, not suffered.** The "silence becomes consent"
    class did not surface because a hardened system was attacked; it surfaced because an open system
    was observed. That is the difference between a case study and an incident report.
-2. **The remaining limits are observed, not guessed.** Because each control was added onto an
-   observable baseline, the residue in section 8 (the crash window, state growth, skill drift, the
-   reachability bound) is what the system did *after* the control was in place - not a theoretical
-   caveat.
+2. **The remaining limits are reported from operation, not from theory.** The residue in section 8 is
+   what the system is reported to do with the controls in place, rather than a generic caveat.
 
-**Honest caveat on this framing.** "Deliberately open, then progressively restricted" is the *design
-intent as stated by the operator*; this repository does not prove the intent by itself. What the
-repository shows is the sequence of controls and their effects - the intent is the context that
-makes the sequence legible, not a claim the artifacts here can settle.
+**Honest caveat on this framing.** The premise - deliberately open, then progressively restricted -
+and the two consequences drawn from it are the *operator's account*; this repository does not prove
+them by itself. It carries the controls and their specifications, but no time-ordered run or
+measurement records. What the repository shows is the sequence of controls and their effects as
+artefacts; the intent and the observations are context, not something these files can settle.
 
 ## 2. The unanswered approval request
 

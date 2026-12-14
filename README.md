@@ -9,8 +9,9 @@ technical controls and regression tests built in response. It does **not** claim
 is impossible - no control is absolute. The goal is to make the system **fail closed** when the
 signal is absent, ambiguous or unreadable, and to state honestly what remains open.
 
-> **Status: sanitized reference project.** No production code, no live data, no credentials,
-> no operator or channel identifiers. This is a reconstruction of a real failure class in an
+> **Status: sanitized reference project.** No production code, no live data, no credentials, and no
+> identifiers of the system under study or of its operator. (The repository's own authorship is
+> public by design.) This is a reconstruction of a real failure class in an
 > agent fleet, with all identifying detail removed. See [DISCLAIMER.md](DISCLAIMER.md).
 
 This is a **docs-first** case study. The gate mechanics are demonstrated by a runnable,
