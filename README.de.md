@@ -106,14 +106,21 @@ ist der Regressionsschutz gegen "Schweigen wird Zustimmung".
 ├── SECURITY.md                     # Redaktionsregeln fuer den oeffentlichen Schnappschuss
 ├── CHANGELOG.md
 ├── LICENSE                         # MIT
+├── .pre-commit-config.yaml         # lokale pre-commit-Pruefungen
 ├── docs/
 │   ├── case-study.md / .de.md      # die achtteilige Fallstudie
-│   └── diagrams/*.svg              # eigenstaendige Diagramme
+│   ├── hardening-changes.md / .de.md  # Begleitseite: die Haertungs-Aenderungen
+│   ├── diagrams/*.svg              # eigenstaendige Diagramme
+│   └── test-evidence/
+│       └── conformance-selftest.txt  # mitgeschnittene Selbsttest-Ausgabe
 ├── examples/
 │   ├── gate.py                     # fail-closed vs. fail-open, modelliert
 │   ├── demo.py                     # menschenlesbare Entscheidungstabelle
 │   └── test_gate.py                # die Regressionstests
-└── .github/workflows/<name>-docs.yml + .github/validate.py
+└── .github/
+    ├── validate.py                 # Repo-Selbstcheck (Links, Anker, SVG, JSON)
+    └── workflows/
+        └── silence-becomes-consent-docs.yml  # Docs-CI
 ```
 
 ## Ehrliche Grenzen

@@ -1,5 +1,7 @@
 # When silence becomes consent
 
+🌐 English · [Deutsch](README.de.md)
+
 [![silence-becomes-consent docs](https://github.com/scopesfrank/silence-becomes-consent/actions/workflows/silence-becomes-consent-docs.yml/badge.svg)](https://github.com/scopesfrank/silence-becomes-consent/actions/workflows/silence-becomes-consent-docs.yml)
 
 **A sanitized engineering case study about preventing unauthorized actions in autonomous
@@ -102,14 +104,21 @@ regression guard against silence becoming consent.
 ├── SECURITY.md                     # redaction rules for the public snapshot
 ├── CHANGELOG.md
 ├── LICENSE                         # MIT
+├── .pre-commit-config.yaml         # local pre-commit checks
 ├── docs/
 │   ├── case-study.md / .de.md      # the eight-part case study
-│   └── diagrams/*.svg              # self-contained diagrams
+│   ├── hardening-changes.md / .de.md  # companion page: the hardening changes
+│   ├── diagrams/*.svg              # self-contained diagrams
+│   └── test-evidence/
+│       └── conformance-selftest.txt  # captured self-test output
 ├── examples/
 │   ├── gate.py                     # fail-closed vs. fail-open, modeled
 │   ├── demo.py                     # human-readable decision table
 │   └── test_gate.py                # the regression tests
-└── .github/workflows/<name>-docs.yml + .github/validate.py
+└── .github/
+    ├── validate.py                 # repo self-check (links, anchors, SVG, JSON)
+    └── workflows/
+        └── silence-becomes-consent-docs.yml  # docs CI
 ```
 
 ## Honest limits

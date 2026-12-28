@@ -57,6 +57,13 @@ class FailClosedDefaults(unittest.TestCase):
             Decision.NOT_AUTHORIZED,
         )
 
+    def test_in_scope_flag_false_on_approved_is_not_authorized(self) -> None:
+        # APPROVED only authorizes while the action stays in scope.
+        self.assertIs(
+            evaluate_fail_closed(APPROVED, in_scope=False),
+            Decision.NOT_AUTHORIZED,
+        )
+
 
 class OnlyExplicitInScopeApprovalAuthorizes(unittest.TestCase):
     def test_explicit_in_scope_approval_is_authorized(self) -> None:
