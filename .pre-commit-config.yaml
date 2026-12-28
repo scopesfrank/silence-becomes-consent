@@ -17,3 +17,8 @@ repos:
         entry: python -m unittest discover -s examples
         language: system
         pass_filenames: false
+      - id: demo-smoke
+        name: demo smoke run
+        entry: python examples/demo.py
+        language: system
+        pass_filenames: false
