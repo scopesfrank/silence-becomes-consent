@@ -83,6 +83,8 @@ def gate_state(seen: set[str], now: set[str], signal_ok: bool = True) -> GateSta
 
     Invariants this function enforces:
       * an unreadable signal -> ERROR (fail-closed), never OPEN;
+      * an empty signal snapshot with prior state -> ERROR (fail-closed),
+        never CLOSED;
       * no prior state -> BASELINE (must not act);
       * a genuinely new id -> OPEN;
       * nothing new -> CLOSED.
@@ -91,6 +93,8 @@ def gate_state(seen: set[str], now: set[str], signal_ok: bool = True) -> GateSta
         return GateState.ERROR
     if not seen:
         return GateState.BASELINE
+    if not now:
+        return GateState.ERROR
     if now - seen:
         return GateState.OPEN
     return GateState.CLOSED

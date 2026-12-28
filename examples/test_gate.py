@@ -90,6 +90,11 @@ class GateStateMachine(unittest.TestCase):
             gate_state({"e1"}, {"e1"}, signal_ok=False), GateState.ERROR
         )
 
+    def test_empty_signal_snapshot_fails_closed(self) -> None:
+        # An empty snapshot means the signal could not be read, not that there
+        # is nothing new. With prior state it must never read as CLOSED.
+        self.assertIs(gate_state({"e1", "e2"}, set()), GateState.ERROR)
+
     def test_only_open_is_actionable(self) -> None:
         for st in (GateState.BASELINE, GateState.CLOSED, GateState.ERROR):
             self.assertFalse(is_actionable(st))
