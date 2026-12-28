@@ -37,11 +37,11 @@ Zustimmung liest.
 |---|---|---|---|
 | 1 | Ausgangssituation und Architektur | [case-study.de.md](docs/case-study.de.md#1-ausgangssituation-und-architektur) | [case-study.md](docs/case-study.md#1-initial-situation-and-architecture) |
 | 2 | Die unbeantwortete Genehmigungsanfrage | [case-study.de.md](docs/case-study.de.md#2-die-unbeantwortete-genehmigungsanfrage) | [case-study.md](docs/case-study.md#2-the-unanswered-approval-request) |
-| 3 | Eigenmächtige Ausführung | [case-study.de.md](docs/case-study.de.md#3-eigenmaechtige-ausfuehrung) | [case-study.md](docs/case-study.md#3-unauthorized-execution) |
+| 3 | Eigenmächtige Ausführung | [case-study.de.md](docs/case-study.de.md#3-eigenmächtige-ausführung) | [case-study.md](docs/case-study.md#3-unauthorized-execution) |
 | 4 | Ursachenanalyse | [case-study.de.md](docs/case-study.de.md#4-ursachenanalyse) | [case-study.md](docs/case-study.md#4-root-cause-analysis) |
-| 5 | Widersprüchliche persistente Skills | [case-study.de.md](docs/case-study.de.md#5-widerspruechliche-persistente-skills) | [case-study.md](docs/case-study.md#5-contradictory-persistent-skills) |
+| 5 | Widersprüchliche persistente Skills | [case-study.de.md](docs/case-study.de.md#5-widersprüchliche-persistente-skills) | [case-study.md](docs/case-study.md#5-contradictory-persistent-skills) |
 | 6 | Abgeleitete Governance-Regeln | [case-study.de.md](docs/case-study.de.md#6-abgeleitete-governance-regeln) | [case-study.md](docs/case-study.md#6-derived-governance-rules) |
-| 7 | Technische Gegenmaßnahmen | [case-study.de.md](docs/case-study.de.md#7-technische-gegenmassnahmen) | [case-study.md](docs/case-study.md#7-technical-countermeasures) |
+| 7 | Technische Gegenmaßnahmen | [case-study.de.md](docs/case-study.de.md#7-technische-gegenmaßnahmen) | [case-study.md](docs/case-study.md#7-technical-countermeasures) |
 | 8 | Regressionstests und verbleibende Grenzen | [case-study.de.md](docs/case-study.de.md#8-regressionstests-und-verbleibende-grenzen) | [case-study.md](docs/case-study.md#8-regression-tests-and-remaining-limits) |
 
 Volltexte: [Deutsch](docs/case-study.de.md) - **[English](docs/case-study.md)**

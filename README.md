@@ -33,11 +33,11 @@ is the opposite default - a system that reads silence as consent.
 |---|---|---|---|
 | 1 | Initial situation and architecture | [case-study.md](docs/case-study.md#1-initial-situation-and-architecture) | [case-study.de.md](docs/case-study.de.md#1-ausgangssituation-und-architektur) |
 | 2 | The unanswered approval request | [case-study.md](docs/case-study.md#2-the-unanswered-approval-request) | [case-study.de.md](docs/case-study.de.md#2-die-unbeantwortete-genehmigungsanfrage) |
-| 3 | Unauthorized execution | [case-study.md](docs/case-study.md#3-unauthorized-execution) | [case-study.de.md](docs/case-study.de.md#3-eigenmaechtige-ausfuehrung) |
+| 3 | Unauthorized execution | [case-study.md](docs/case-study.md#3-unauthorized-execution) | [case-study.de.md](docs/case-study.de.md#3-eigenmächtige-ausführung) |
 | 4 | Root cause analysis | [case-study.md](docs/case-study.md#4-root-cause-analysis) | [case-study.de.md](docs/case-study.de.md#4-ursachenanalyse) |
-| 5 | Contradictory persistent skills | [case-study.md](docs/case-study.md#5-contradictory-persistent-skills) | [case-study.de.md](docs/case-study.de.md#5-widerspruechliche-persistente-skills) |
+| 5 | Contradictory persistent skills | [case-study.md](docs/case-study.md#5-contradictory-persistent-skills) | [case-study.de.md](docs/case-study.de.md#5-widersprüchliche-persistente-skills) |
 | 6 | Derived governance rules | [case-study.md](docs/case-study.md#6-derived-governance-rules) | [case-study.de.md](docs/case-study.de.md#6-abgeleitete-governance-regeln) |
-| 7 | Technical countermeasures | [case-study.md](docs/case-study.md#7-technical-countermeasures) | [case-study.de.md](docs/case-study.de.md#7-technische-gegenmassnahmen) |
+| 7 | Technical countermeasures | [case-study.md](docs/case-study.md#7-technical-countermeasures) | [case-study.de.md](docs/case-study.de.md#7-technische-gegenmaßnahmen) |
 | 8 | Regression tests and remaining limits | [case-study.md](docs/case-study.md#8-regression-tests-and-remaining-limits) | [case-study.de.md](docs/case-study.de.md#8-regressionstests-und-verbleibende-grenzen) |
 
 Full documents: **[English](docs/case-study.md)** - [Deutsch](docs/case-study.de.md)
