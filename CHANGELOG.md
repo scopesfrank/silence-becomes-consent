@@ -5,6 +5,14 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed (anchor validation)
+
+- SECURITY.md and the case study (EN/DE) stated that the repo self-check validates local link targets
+  but leaves anchor fragments unchecked. The self-check now resolves every markdown `#fragment`
+  against the heading slugs (GitHub slug rule) of its target file, and the three documents say so.
+  The earlier CHANGELOG note saying anchor fragments went unchecked describes the state at that time
+  and is marked as superseded.
+
 ### Changed (fact-check round 2)
 
 - Re-grounded the case study against the **current** canon and sources, which had changed since the
@@ -36,8 +44,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 - §7(f): four-eyes and scope-binding stated at their true strength (recorded-field checks; binding
   only as strong as the supplied hash); break-glass ticket qualified (skipped with `--no-evidence`).
 - §8: "red build" claim now names the runner chain (`gates.py` invokes the conformance gate; CI runs
-  the runner); CI claims scoped to the default branch; link checking scoped to targets (anchors not
-  validated); test-evidence claim reworded to "generated, not hand-written".
+  the runner); CI claims scoped to the default branch; link checking scoped to targets (anchor
+  validation was added later, see "Changed (anchor validation)" above); test-evidence claim reworded
+  to "generated, not hand-written".
 - SECURITY.md: clarified that the redaction rule covers the system under study, not the repo's own
   public authorship.
 - README: removed the "known-good" effectiveness claim and the unsupported "mis-record" wording.

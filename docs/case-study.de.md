@@ -442,9 +442,9 @@ fail-closed Verhalten falsifizierbar machen:
   Frameworks führt diesen Runner aus - eine Regression in der deterministischen Schicht ist also ein
   roter Build, keine Warnung.
 - **Dokumentation und Struktur werden in CI validiert.** Der Repo-Selbstcheck parst jedes SVG als
-  wohlgeformtes XML, jedes JSON als gültig und prüft, dass jedes lokale Link-Ziel existiert
-  (Anker-Fragmente werden nicht validiert) - die Doku kann also nicht still verrotten. Ein
-  Secret-Scan läuft bei jedem Push und PR auf den Default-Branch.
+  wohlgeformtes XML, jedes JSON als gültig, prüft, dass jedes lokale Link-Ziel existiert, und löst
+  Anker-Fragmente gegen die Heading-Slugs der Zieldatei auf - die Doku kann also nicht still
+  verrotten. Ein Secret-Scan läuft bei jedem Push und PR auf den Default-Branch.
 - **Test-Evidenz wird erzeugt, nicht handgeschrieben.** Wo das Framework Testergebnisse meldet - etwa
   den obigen Konformitäts-Selbsttest - stammen sie aus einem echten Lauf statt aus einer Behauptung;
   dieselbe Disziplin verfolgen `test_gate.py` und `conformance-selftest.txt` in diesem Repo.

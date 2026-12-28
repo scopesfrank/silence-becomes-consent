@@ -403,9 +403,9 @@ fail-closed behaviour falsifiable:
   gate and exits non-zero on any hard block, and the framework's CI runs that runner - so a
   regression in the deterministic layer is a red build, not a warning.
 - **Documentation and structure are validated in CI.** The repo self-check parses every SVG as
-  well-formed XML, every JSON as valid, and checks that every local link target exists (anchor
-  fragments are not validated) - so the docs cannot silently rot. A secret scan runs on every push
-  and pull request to the default branch.
+  well-formed XML, every JSON as valid, checks that every local link target exists, and resolves
+  anchor fragments against the heading slugs of the target file - so the docs cannot silently rot. A
+  secret scan runs on every push and pull request to the default branch.
 - **Test evidence is generated, not hand-written.** Where the framework reports test results - such
   as the conformance self-test above - they come from an actual run rather than a written claim; the
   same discipline is what this repo's `test_gate.py` and `conformance-selftest.txt` follow.

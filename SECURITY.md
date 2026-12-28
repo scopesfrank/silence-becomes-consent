@@ -32,8 +32,9 @@ carry the reasoning and are not identifying.
 
 - A **secret scan** (gitleaks) runs on every push and pull request to the default branch; the
   pre-commit hook runs the same scan locally.
-- A **self-check** validates every SVG as well-formed XML, every JSON as valid, and every local link
-  target as existing (anchor fragments are not validated), so the docs cannot silently rot.
+- A **self-check** validates every SVG as well-formed XML, every JSON as valid, every local link
+  target as existing, and every anchor fragment against the heading slugs of its target file, so the
+  docs cannot silently rot.
 - The `.gitignore` blocks common sensitive binary types (`*.wav`, `*.glb`, `*.safetensors`, `*.mp4`,
   `*.db`) and local secret files.
 
